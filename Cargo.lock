@@ -782,7 +782,7 @@ dependencies = [
 
 [[package]]
 name = "ic-query-cli"
-version = "0.105.30"
+version = "0.105.31"
 dependencies = [
  "clap",
  "ic-host-text",
