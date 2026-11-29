@@ -892,8 +892,8 @@ in the [CLI ledger](../../releases/cli/CHANGELOG.md), using actual public IDs.
 This follows the installed baseline and its pinned
 [group changelog policy](https://github.com/dragginzgame/toko-tooling/blob/5dd76be2840958cdb8c00f7d34f0a40e4a9e718c/rules/changelogs.md#release-group-changelogs-and-shared-history).
 
-The current checkout selects Toko Tooling **0.46.8**. The exporter verified
-the crates.io archive against the lockfile and refreshed the 0.46.4 snapshot.
+The current checkout selects Toko Tooling **0.46.10**. The exporter verified
+the crates.io archive against the lockfile and refreshed the 0.46.8 snapshot.
 `make deps-list` lists the four product groups from the root workspace.
 The publication adapter resolves relative evidence paths independently of
 `CDPATH`. A local CLI `publish-check` with a conflicting directory in `CDPATH`
@@ -909,7 +909,7 @@ optional exports. The workspace Clippy table allows the blank line required
 after the mainnet read adapter headers. The current archive SHA-256 is:
 
 ```text
-ca949d2e86d8c3c6e208e744ae2a807e038afcac0145d148adb8b44bf42cf885
+695c663167c3cc8fcf8bb3dacb431899ccb9bfe685c67474b1a5f3dd827eb606
 ```
 
 On 2026-11-21, `make qualify-release-reuse` passed on Linux using the working

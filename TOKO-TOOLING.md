@@ -30,9 +30,8 @@ the adoption statement to a consumer's `AGENTS.md`, classify existing rules:
 | Explicit defaults | Keep a different choice only where the owning rule explicitly allows it; a prohibition is not a default. |
 | Conflicts requiring an exception | Record the exact rule, affected repository/workflow, reason and maintainer approval in the local overlay before claiming adoption. Existing practice alone is not approval. |
 
-For example, an existing Python workflow needs a scoped exception to the Python
-tooling prohibition. A consumer-specific test command is ordinarily a local
-choice; it must still supply the required validation evidence. Installing the
+For example, consumers choose their test commands and tooling languages. Each
+test command must still supply the required validation evidence. Installing the
 crate or vendoring this file grants no exception and does not activate audits.
 
 - Apply the repository's reviewed snapshot or revision-bound baseline, never a
@@ -617,10 +616,11 @@ bytes as well. Reuse the existing artifact build and the
 Toko Tooling owns optimization selection and evidence rules; IC Tooling's
 `ic-build` owns reusable build/optimizer mechanics, recommended recipes and their
 qualification evidence. Consumers select qualified recipes against their product
-budgets. Wasm size comparisons report both the complete uncompressed module and
-its code-section size. Gzip/compressed size is not a Wasm size metric and must not
-appear in those summaries unless transport/compression measurement is explicitly
-requested. Read the [Wasm optimization contract](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#wasm-optimization)
+budgets. **Measure and report Wasm size on the final uncompressed module.**
+Report total bytes and code-section bytes. Calculate headroom using the bytes
+covered by the limit. Gzip is for upload only. Omit gzip sizes and deltas from
+Wasm audits, benchmarks, release notes, progress updates and final reports,
+even when the build prints them. Read the [Wasm optimization contract](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#wasm-optimization)
 before comparing Wasm sizes or changing deployment profiles, optimizer settings
 or performance matrices.
 
@@ -1121,8 +1121,14 @@ not enable those conversions. npm SDK Core uses
 adapters own their matching integration stacks and must not impose consumer
 framework dependencies on core development. Follow the
 [core and integration graph boundary](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/rust-workspaces.md#core-and-integration-graph-boundary).
-Do not add Python tooling. Read the applicable
-[workspace/tooling contracts](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#rust-workspaces-and-portable-tooling)
+Each repository chooses its tooling languages under this baseline. Prefer languages
+and tools already used there. Choose another, including Python, when it makes the
+workflow simpler to implement, review or operate. Document new prerequisites
+alongside the command that needs them and keep the repository’s usual entry point
+where one exists.
+
+Read the applicable
+[workspace/tooling contracts](https://github.com/dragginzgame/toko-tooling/blob/9308f8ef79d4047ecbc7f96f4cb42f0d28f57c9c/rules/engineering-details.md#rust-workspaces-and-portable-tooling)
 for manifests, dependencies, hooks, installers or shared snapshots, and the
 [Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/3846fcb68e52a00c4a5ee5376c3e4ab8ac1f80af/docs/principles/rust-code-hygiene.md) for Rust implementation.
 

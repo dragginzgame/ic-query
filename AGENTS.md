@@ -13,11 +13,9 @@ report contracts; read the affected contract before changing a report. Use
 [the root changelog](CHANGELOG.md) for the latest delivered CLI examples. Do not
 load every report or historical release at session start.
 
-Further reports need a concrete Canic decision and source contract. Preserve
-explicit source, coverage, units and partial outcomes; registered hardware is not
-attestation, failed reads are not downtime, and inventory is not usable capacity.
-The legacy repository is read-only reference material. Do not import its source,
-backlog, caches, build outputs or release state wholesale.
+Add reports only for concrete Canic decisions with a source contract. Preserve source,
+coverage, units and partial outcomes. Keep predecessor source, caches and release state
+outside this checkout.
 
 ## Predecessor research
 
@@ -38,22 +36,15 @@ independent sources, coverage, observation windows, signing/delegation times and
 root-subnet binding. Comparisons do not establish capacity/merge feasibility;
 configuration agreement or repeated state is not uptime or maintenance completion.
 
-IC Query supports Canic application topology planning, uptime assessment and
-subnet maintenance decisions. It is not a general-purpose IC querying library.
-Select reports for the placement, capacity, performance, cost, availability and
-trust decisions that Canic applications need to make.
+Canic owns execution. Query supplies read-only evidence for application placement, cost,
+performance, trust, availability and maintenance. Keep node, operator, provider, data-center,
+subnet and cloud-engine views under topology. State workload assumptions and failures.
+Registered hardware cannot establish attestation, failed reads cannot establish downtime,
+and inventory alone cannot establish capacity. TEE presence gives no authentication or cost guarantee.
 
-Keep node, operator, provider, data-center, subnet and cloud-engine views under
-topology. Reports must identify workload/trust assumptions, observation window,
-source, coverage and failures. TEE presence does not justify removing authentication
-or claiming lower costs. Query provides read-only comparisons; Canic owns topology
-changes, deployment and maintenance execution.
-
-Exclude NNS voting, proposals, neurons, governance analytics and Node Rewards
-reports/adapters, including using Node Rewards as an indirect performance source.
-The NNS Registry remains an infrastructure source. Drop generic token analytics,
-holder indexing and network-wide canister exploration; retain only reads needed
-by the accepted Canic or separate SNS migration purpose.
+Use the NNS Registry for infrastructure. Exclude Node Rewards (including performance proxies),
+NNS governance and network-wide canister or holder exploration. Retain only reads required
+by Canic decisions or the separate SNS migration contract.
 
 ## SNS migration support
 
@@ -87,10 +78,6 @@ SNS longevity or Foundation changes is not an established external fact.
   shared helpers only for demonstrated common contracts not supplied by Platform.
 - Query is read-only. No token transfers, neuron management, proposals,
   deployment, signing-key custody or arbitrary method invocation.
-- Implemented topology reports and CLI commands are defined by their linked
-  contracts. Further reports require a concrete Canic decision; migration
-  evidence follows its scoped contract. Retaining a package name does not
-  authorize restoring its old feature set.
 - The libraries own reports and query policy; the CLI owns
   parsing, process IO, progress and pure human-facing presentation. The library
   must not select process output sinks or depend on CLI presentation.
@@ -115,44 +102,27 @@ SNS longevity or Foundation changes is not an established external fact.
 
 ## Delivery and publication
 
-The maintainer lifted the publication hold on 2026-11-16 and requested the next
-topology and CLI versions on crates.io and GitHub. Workspace packages inherit
-`publish = true`; publish only affected, qualified release groups. Migration
-reports own the independent `sns-migration` release group. Canic is the identified downstream
-consumer; coordinate its Rust type migration without changing that sibling here.
-In IC Query, a maintainer request to "push" the product changes authorizes
-version preparation, release notes, GitHub delivery and crates.io publication
-for the affected groups. This is Query’s local convention. Honor any narrower
-request, including GitHub-only or branch-only delivery.
-Compatible follow-ups normally increment the patch; incompatible pre-1.0 contracts
-require a minor. Never reuse delivered versions. Local supplier paths are for
-development only: publication requires available, qualified registry dependencies.
-Supplier publication remains separately authorized work at its owning repository.
+In IC Query, a maintainer request to “push” product changes authorizes version preparation,
+release notes, GitHub delivery and crates.io publication for the affected, qualified groups.
+Honor narrower requests. Publish migration reports in `sns-migration`. Use a patch for
+compatible follow-ups and a minor for incompatible pre-1.0 contracts. Never reuse a
+delivered version. Qualify available registry dependencies before publication. Coordinate
+Canic’s Rust type migration with its owner. Consumer edits and supplier publication
+require separate authority.
 
 ## Local development
 
-After each coherent patch, review the changed responsibility and its callers for conflicting
-contracts, duplicated owners, unused mechanisms and misleading claims. Repair
-within the authorized scope or report the boundary; do not broaden tests or
-sibling work merely for this review.
+Review changed responsibilities and their callers for duplicate owners, unused mechanisms
+and conflicting contracts. Keep repairs and checks within the authorized scope.
 
 CLI tables use published `ic-host-text` bordered rendering for visible column
 delimiters, terminal escaping and Unicode-width alignment. Keep row selection
 and value semantics in the CLI; JSON retains raw report values.
 
-Keep root `CHANGELOG.md` as the navigation index for the group ledgers declared
-in `ci/cargo-release-groups.json`, including the baseline's required CLI quick
-starts. Detailed release notes belong to their owning group.
-Include copyable command examples in fenced `bash` blocks in the owning ledger,
-especially every added or changed `icq` command in `releases/cli/CHANGELOG.md`. Use actual
-public subnet and canister IDs whenever required, not placeholders such as
-`<SUBNET_ID>` or `CANISTER_ID`, so the examples run without editing. Keep them
-beside the relevant release note, identify prerequisites, and show only
-implemented syntax. Apply the same concrete-example convention in user-facing
-handoffs.
-Wrap long shell command examples with `\` line continuations and indent continued
-arguments. Keep each identifier intact and the backslash last on its line so
-examples remain directly copyable.
+Keep the root changelog as the index of release groups and CLI quick starts. Put detailed
+notes in the group ledger. For each changed `icq` command, include a runnable fenced Bash
+example in `releases/cli/CHANGELOG.md` with prerequisites and actual public IDs. Apply the
+same convention in handoffs. Wrap long commands at argument boundaries with a trailing backslash.
 
 [Setup](docs/development/setup.md) owns preparation, focused checks and the
 aggregate `make check` gate. CLI process qualification lives beside the CLI;
@@ -160,9 +130,7 @@ add a separate `qualification/` workspace only when real test-only packages need
 it. Current release and archive qualification are owned by the setup/release
 guides; do not revive the initial blanket publication deferral.
 
-Keep the local overlay small. Add implementation-specific commands and ownership
-rules when their corresponding product surface exists. The initial native support
-requirement remains Linux x86-64 and macOS ARM64/x86-64. The
+Support Linux x86-64 and macOS ARM64/x86-64. The
 [setup guide](docs/development/setup.md#focused-validation-and-qualification)
 records the successful hosted checks and their source commit; keep qualification
 claims bounded to the contracts and inputs actually checked.
