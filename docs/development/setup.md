@@ -13,6 +13,15 @@ selected SNS neurons.
 CLI process tests exercise local help, version and rejected arguments without
 network calls. Running report commands does access mainnet.
 
+Batch `batch-M0xiOkuK` published topology 0.110.16, SNS 0.105.16, umbrella
+0.104.16 and CLI 0.105.32 on 2026-11-29, ending at
+`36e0e46d62de256597949fd18794ccfd7ec7f65c`. All four downloaded crates
+matched the registry checksums and their annotated GitHub release tags.
+The Linux release gate ran product validation once and admitted reuse for
+the other three groups. Cargo verified each archive before upload. The built
+CLI reports `icq 0.105.32`. The batch took 602.3 seconds.
+[Hosted CI run](https://github.com/dragginzgame/ic-query/actions/runs/46282107208)
+
 Batch `batch-dCDBtXKD` published topology 0.110.15, SNS 0.105.15, umbrella
 0.104.15 and CLI 0.105.31 on 2026-11-29, ending at
 `56ca6f76343660cb35ac9222d245af38e44585e7`. All four downloaded crates
