@@ -796,7 +796,7 @@ dependencies = [
 
 [[package]]
 name = "ic-query-sns"
-version = "0.105.15"
+version = "0.105.16"
 dependencies = [
  "ic-platform",
  "ic-platform-protocol",
