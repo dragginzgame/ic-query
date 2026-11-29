@@ -810,7 +810,7 @@ dependencies = [
 
 [[package]]
 name = "ic-query-topology"
-version = "0.110.15"
+version = "0.110.16"
 dependencies = [
  "ic-platform",
  "ic-platform-protocol",
