@@ -57,8 +57,9 @@ deliberately unknown ID returned only the selected engine. The observed example:
 - No deletion timestamp. Anonymous name/slug were empty and domain absent.
 
 These are live source observations, not qualification of a Query implementation
-or guarantees that the example remains present. Reproduce the selected read with
-installed ICP CLI (this is a source-review command, not an `icq` feature):
+or guarantees that the example remains present. Reproduce the selected read
+with ICP CLI 1.9.0 or newer.
+See [ICP CLI setup](../development/setup.md#optional-icp-cli-for-source-review).
 
 ```bash
 icp canister call q6cfj-fyaaa-aaaar-qb77q-cai getEngineViews \

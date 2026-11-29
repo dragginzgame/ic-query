@@ -13,6 +13,16 @@ selected SNS neurons.
 CLI process tests exercise local help, version and rejected arguments without
 network calls. Running report commands does access mainnet.
 
+Batch `batch-dCDBtXKD` published topology 0.110.15, SNS 0.105.15, umbrella
+0.104.15 and CLI 0.105.31 on 2026-11-29, ending at
+`56ca6f76343660cb35ac9222d245af38e44585e7`. All four downloaded crates
+matched the registry checksums and their annotated GitHub release tags.
+The Linux release gate ran product validation once and admitted reuse for
+the other three groups. Cargo verified each archive before upload. The built
+CLI reports `icq 0.105.31`. The batch took 579.6 seconds. Hosted CI for that
+release passed on Linux and both macOS architectures.
+[Hosted CI run](https://github.com/dragginzgame/ic-query/actions/runs/46280030179)
+
 Batch `batch-_fohiXLI` published topology 0.110.14, SNS 0.105.14, umbrella
 0.104.14 and CLI 0.105.30 on 2026-11-26, ending at
 `6a5a37f8d0f7a8760e8c179dae651584874edc70`. All four downloaded crates
@@ -394,6 +404,19 @@ prepares the smaller host-tool set, including `cloc`, when only LOC reporting is
 needed. Existing global `toko-cloc` launchers select this checkout's reporter;
 without a launcher, use `bash vendor/toko-tooling/scripts/dev/toko-cloc -d 0`.
 
+### Optional ICP CLI for source review
+
+The manual cloud-engine source-review commands use ICP CLI 1.9.0 or newer.
+The shared installer pins 1.9.0 on Linux x86-64 and Apple Silicon. Run these
+commands from the checkout root to install, verify and select it for this shell.
+
+```bash
+make install-ic-tools IC_TOOLS=icp
+make ic-tools-check IC_TOOLS=icp
+export PATH="$PWD/.tools/ic/bin:$PATH"
+icp --version
+```
+
 ## Certificate-time supplier
 
 The selected delivery is topology 0.108.0 and CLI 0.105.10 to crates.io
@@ -575,7 +598,7 @@ update the mapping and its fixtures. Baseline availability alone grants no reuse
 | --- | --- |
 | Development | `make clippy/rustdoc/test PACKAGE=name` selects the edited package; `make check` checks the complete roster |
 | Changed release wiring | `make qualify-release-validation` exercises Query mappings and actual Make/Cargo argv with simulated Cargo effects; also selected in scaffold CI |
-| Repository CI | Scaffold owns formatting, docs, secret scanning and wiring fixtures; `make validate-native` runs every product stage on all three supported hosts |
+| Repository CI | Scaffold owns formatting, docs, secret scanning and wiring fixtures; `make validate-native` runs every product stage on both supported hosts |
 | Release/batch | `scripts/release.sh verify` selects from the previous group tag, admits Linux candidate product proofs where eligible, and writes a source/group-bound receipt |
 | Publication | Existing group/tag/source admission and selected-package archive verification, upload and registry provenance remain fresh |
 | Recovery | Completed same-source validation is re-admitted from its original runner records; missing proof output can be reconstructed without executing Cargo again |
@@ -808,7 +831,7 @@ workspace and lockfile, and exclude it from the product workspace. The shared
 `deps-list`, `deps-update` and LOC reporter already discover that standard location.
 At that point extend fetch, formatting and validation to the second workspace.
 
-CI checks the implemented packages on Linux x86-64 and macOS ARM64/x86-64. Formatting and a
+CI checks the implemented packages on Linux x86-64 and macOS ARM64. Formatting and a
 single pinned Gitleaks history scan run separately from the host matrix. Every job
 admits snapshot bytes before preparing host tools and Rust, then admits the Cargo
 pin, members and lockfile before validation.
@@ -892,8 +915,8 @@ in the [CLI ledger](../../releases/cli/CHANGELOG.md), using actual public IDs.
 This follows the installed baseline and its pinned
 [group changelog policy](https://github.com/dragginzgame/toko-tooling/blob/5dd76be2840958cdb8c00f7d34f0a40e4a9e718c/rules/changelogs.md#release-group-changelogs-and-shared-history).
 
-The current checkout selects Toko Tooling **0.46.10**. The exporter verified
-the crates.io archive against the lockfile and refreshed the 0.46.8 snapshot.
+The current checkout selects Toko Tooling **0.47.0**. The exporter verified
+the crates.io archive against the lockfile and refreshed the 0.46.10 snapshot.
 `make deps-list` lists the four product groups from the root workspace.
 The publication adapter resolves relative evidence paths independently of
 `CDPATH`. A local CLI `publish-check` with a conflicting directory in `CDPATH`
@@ -909,7 +932,7 @@ optional exports. The workspace Clippy table allows the blank line required
 after the mainnet read adapter headers. The current archive SHA-256 is:
 
 ```text
-695c663167c3cc8fcf8bb3dacb431899ccb9bfe685c67474b1a5f3dd827eb606
+acd5426e8fe16b4e8c36ae3134a807f29d2b6a245ef06bae1b4efb39a3a7149a
 ```
 
 On 2026-11-21, `make qualify-release-reuse` passed on Linux using the working

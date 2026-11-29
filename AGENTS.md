@@ -130,7 +130,7 @@ add a separate `qualification/` workspace only when real test-only packages need
 it. Current release and archive qualification are owned by the setup/release
 guides; do not revive the initial blanket publication deferral.
 
-Support Linux x86-64 and macOS ARM64/x86-64. The
+Support Linux x86-64 and macOS ARM64. The
 [setup guide](docs/development/setup.md#focused-validation-and-qualification)
 records the successful hosted checks and their source commit; keep qualification
 claims bounded to the contracts and inputs actually checked.

@@ -38,7 +38,8 @@ On 2026-11-14, read the public `candid:service` metadata of mainnet engine canis
 key and anonymous identity with installed ICP CLI 1.6.0. The exact metadata
 output SHA-256 was
 `d9f0f383b3dff911d827060f92993ff92de557361df0b828fbec5b1159f68724`.
-Reproduction for source review (not an `icq` command):
+Reproduce the source read using ICP CLI 1.9.0 or newer.
+See [ICP CLI setup](../development/setup.md#optional-icp-cli-for-source-review).
 
 ```bash
 icp canister metadata q6cfj-fyaaa-aaaar-qb77q-cai candid:service \

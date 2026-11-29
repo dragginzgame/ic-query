@@ -2,6 +2,12 @@
 
 Release group: `topology`. Package: `ic-query-topology` (formerly `ic-topology`).
 
+## [0.110.16] - Unreleased
+
+### 🔧 Tooling
+
+- Update the packaged development dependency to Toko Tooling 0.47.0.
+
 ## [0.110.15] - 2026-11-29
 
 ### 🔧 Tooling

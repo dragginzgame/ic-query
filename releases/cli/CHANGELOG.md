@@ -2,6 +2,15 @@
 
 Release group: `cli`. Package: `ic-query-cli` (binary `icq`).
 
+## [0.105.32] - Unreleased
+
+### 🔧 Tooling
+
+- Adopt Toko Tooling 0.47.0 and align hosted checks with the Linux x86-64
+  and Apple Silicon tooling matrix.
+- Use the shared ICP CLI 1.9.0 pin for optional manual cloud-engine source
+  review.
+
 ## [0.105.31] - 2026-11-29
 
 ### 🔧 Tooling
