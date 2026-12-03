@@ -5,6 +5,11 @@ The delivery group and historical ledger path remain stable through this rename.
 
 ## [0.105.17] - Unreleased
 
+### 🔧 Tooling
+
+- Adopt Toko Tooling 0.47.5 and select Platform 0.35.2 and Protocol 0.3.12
+  in the workspace lockfile.
+
 ### 📚 Documentation
 
 - Clarify the predecessor research triggers and revision attribution for

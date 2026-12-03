@@ -2,6 +2,12 @@
 
 Release group: `query`. Package: `ic-query`.
 
+## [0.104.17] - Unreleased
+
+### 🔧 Tooling
+
+- Update the packaged development dependency to Toko Tooling 0.47.5.
+
 ## [0.104.16] - 2026-11-29
 
 ### 🔧 Tooling

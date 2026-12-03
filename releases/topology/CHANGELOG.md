@@ -4,6 +4,11 @@ Release group: `topology`. Package: `ic-query-topology` (formerly `ic-topology`)
 
 ## [0.110.17] - Unreleased
 
+### 🔧 Tooling
+
+- Adopt Toko Tooling 0.47.5 and select Platform 0.35.2 and Protocol 0.3.12
+  in the workspace lockfile.
+
 ### 📚 Documentation
 
 - Clarify when topology work can use current report contracts and tests, when

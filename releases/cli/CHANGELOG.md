@@ -4,6 +4,12 @@ Release group: `cli`. Package: `ic-query-cli` (binary `icq`).
 
 ## [0.105.33] - Unreleased
 
+### 🔧 Tooling
+
+- Adopt Toko Tooling 0.47.5, including documentation line counts and
+  publication-hook context. The CLI lockfile selects Platform 0.35.2 and
+  Protocol 0.3.12.
+
 ### 📚 Documentation
 
 - Add a published CLI install and a read-only first query to the README.

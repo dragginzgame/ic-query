@@ -537,6 +537,32 @@ package outside its supplier's supported range merely to remove a duplicate.
   every upstream release. Routine validation and deployment use their reviewed
   locked inputs; batch optional refreshes at requested maintenance boundaries.
 
+### Review qualification before deployment
+
+Before freezing a release candidate, trace the selected release and publication
+targets to the consumers they actually exercise. For migrations in the release,
+also inspect the affected repository-owned Make targets, CI jobs, scripts and
+operator instructions. A Cargo lockfile shows only part of the selection. Look
+for scripts that fetch a tag or archive, apply a migration patch, inject test
+code, select a predecessor executable or dispatch tests by historical name.
+Check the effective source, package and test selection against the consumer
+and behavior each target claims to qualify.
+
+Complete a hard cut by exercising the supported caller against the candidate
+and retiring superseded adapters, aliases, comparison modes, fixtures and their
+entrypoints together. Review assertions tied to old names, bytes or diagnostics.
+Preserve distinct obligations such as refusal without data loss, approval
+identity and rollback through the smallest fixture that demonstrates them.
+Keep a historical input when a named supported version pair, independent
+protocol reference or explicitly maintained comparison requires that input.
+Record that purpose at the owning target.
+
+If a required gate patches an obsolete caller, selects a missing test or
+exercises a different version from the one it claims, correct the gate and
+verify the affected path before delivery. Track unrelated optional cleanup
+with its owner. Use the existing release preflight and focused evidence for
+this review; a release does not trigger a sibling audit.
+
 <a id="repository-files-no-symlinks"></a>
 
 ## Repository files: self-contained source and packages
@@ -777,6 +803,9 @@ storage allocation, admission, backing access or persistence integrations.
 
 These rules apply to handwritten and generated Rust.
 
+- In IC DB entity declarations that use managed timestamps, place the
+  `timestamps` argument on its own line immediately after the closing
+  parenthesis of `fields(...)`. Keep the authored field order.
 - Start with module comments and inner attributes, then child module declarations
   (including `mod tests;`), then imports. Leave one blank line before the import
   block and one before the following item. Prefer one nested `use` per crate
@@ -848,12 +877,12 @@ These rules apply to handwritten and generated Rust.
   `#[cfg(test)]` on unit-test modules. Apply the [Wasm target guard rule](#wasm-target-guards)
   to any target condition on the declaration. Declare fixture-only package roles explicitly.
 
-For import and test layout examples, see the [Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/3846fcb68e52a00c4a5ee5376c3e4ab8ac1f80af/docs/principles/rust-code-hygiene.md).
+For import and test layout examples, see the [Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/800aa258368f7b01f830ae94e0f75ef39fbdb712/docs/principles/rust-code-hygiene.md).
 
 Prefer `#[expect(..., reason = "...")]` over `#[allow(...)]` for Rust lint
 suppressions. Repositories must review every `allow` for conversion and retain
 one only with a concrete reason why an expectation cannot work. Follow the
-[lint suppression rule](https://github.com/dragginzgame/toko-tooling/blob/3846fcb68e52a00c4a5ee5376c3e4ab8ac1f80af/docs/principles/rust-code-hygiene.md#lint-suppressions).
+[lint suppression rule](https://github.com/dragginzgame/toko-tooling/blob/800aa258368f7b01f830ae94e0f75ef39fbdb712/docs/principles/rust-code-hygiene.md#lint-suppressions).
 
 ### Wasm target guards
 
@@ -1130,7 +1159,7 @@ where one exists.
 Read the applicable
 [workspace/tooling contracts](https://github.com/dragginzgame/toko-tooling/blob/9308f8ef79d4047ecbc7f96f4cb42f0d28f57c9c/rules/engineering-details.md#rust-workspaces-and-portable-tooling)
 for manifests, dependencies, hooks, installers or shared snapshots, and the
-[Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/3846fcb68e52a00c4a5ee5376c3e4ab8ac1f80af/docs/principles/rust-code-hygiene.md) for Rust implementation.
+[Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/800aa258368f7b01f830ae94e0f75ef39fbdb712/docs/principles/rust-code-hygiene.md) for Rust implementation.
 
 ## Host support
 
@@ -1160,6 +1189,10 @@ Shared dependency defects and advisories have one remediation issue at the
 supplying owner. Do not create a waiting issue in every consumer; separate
 consumer issues need distinct actionable work. Apply the
 [dependency finding rule](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#shared-dependency-findings).
+
+When a user asks to see, review or fix issues, default to issues assigned to their
+GitHub login when it can be identified locally. An explicit issue number, assignee
+or request for a broader list takes precedence.
 
 Use owning GitHub issues for follow-up; no parallel local trackers. CI/issue
 maintenance and scheduled work run only when activated. Read [feedback details](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#feedback-and-handoff)

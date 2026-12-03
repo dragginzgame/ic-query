@@ -7,11 +7,18 @@ records the adopted payload; never hand-edit it or managed files under
 
 ## Task entrypoints
 
-Read [README.md](README.md) and the opening status of the
-[restart design](docs/design/0.104-restart.md). That design indexes the implemented
-report contracts; read the affected contract before changing a report. Use
-[the root changelog](CHANGELOG.md) for the latest delivered CLI examples. Do not
-load every report or historical release at session start.
+Start with the contract for the report you are changing:
+
+| Task | Contract |
+| --- | --- |
+| Identify a canister’s subnet or compare placements | [Canister placement](docs/design/canister-placement.md) · [Placement collection](docs/design/placement-collection.md) |
+| Inspect subnet membership, nodes or configuration | [Membership](docs/design/subnet-membership.md) · [Nodes](docs/design/subnet-nodes.md) · [Configuration](docs/design/subnet-configuration.md) |
+| Interpret subnet metrics, activity or progress | [Metrics](docs/design/subnet-metrics.md) · [Activity](docs/design/subnet-activity.md) · [Progress](docs/design/subnet-progress.md) |
+| Change Cloud Engine or SNS reports | [Marketplace](docs/design/cloud-engine-marketplace.md) · [Engine topology](docs/design/cloud-engine-topology.md) · [SNS migration evidence](docs/design/migration-evidence.md) |
+
+For another report, use the [design index](docs/design/0.104-restart.md) to locate
+its contract. For CLI usage, start with the [first session](README.md#your-first-session).
+The [changelog](CHANGELOG.md) records delivered changes.
 
 Add reports only for concrete Canic decisions with a source contract. Preserve source,
 coverage, units and partial outcomes. Keep predecessor source, caches and release state

@@ -16,6 +16,22 @@ See the [restart design](docs/design/0.104-restart.md) for version continuity an
 consumer-retirement obligations. Published legacy history remains in the
 [legacy repository](https://github.com/dragginzgame/ic-query-legacy).
 
+## CLI 0.105.33 — Unreleased
+
+The workspace selects Toko Tooling 0.47.5, Platform 0.35.2 and Protocol 0.3.12.
+See the [CLI ledger](releases/cli/CHANGELOG.md) for the changes.
+
+### ▶️ Try it
+
+After publication, with Cargo and network access:
+
+```bash
+cargo install ic-query-cli --version 0.105.33 --locked
+icq --version
+```
+
+Expect `icq 0.105.33`.
+
 ## CLI 0.105.32 — 2026-11-29
 
 The workspace selects Toko Tooling 0.47.0.
