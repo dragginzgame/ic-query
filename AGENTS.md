@@ -19,13 +19,23 @@ outside this checkout.
 
 ## Predecessor research
 
-Before substantive report/subsystem work, inspect the relevant predecessor
-implementation, regressions and explanatory history read-only, at a pinned
-[ic-query-legacy](https://github.com/dragginzgame/ic-query-legacy) revision. Identify
-the solved invariant and changed assumptions; reuse sound solutions within current
-Canic/SNS scope and published Platform boundaries. Carry applicable regressions
-into their new owner, cite provenance and explain exclusions. Historical breadth
-and passing tests neither authorize restored features nor qualify new code.
+Start with the current report contract and its tests. When they fully specify
+the behavior under change, use them to implement and qualify the change.
+
+Research the predecessor when current evidence leaves a behavior or invariant
+unresolved, or when the change proposes to carry forward legacy behavior or a
+legacy regression. Inspect the relevant implementation, regressions and history
+read-only at a pinned revision of
+[ic-query-legacy](https://github.com/dragginzgame/ic-query-legacy).
+
+Reuse an existing research record when it cites the predecessor revision and
+covers the same behavior, assumptions and regression cases. Inspect the missing
+parts when the change raises a new question or the assumptions have shifted.
+Record the exact revision and relevant source or test links for new research.
+Identify the invariant and changed assumptions, carry applicable regressions
+into their current owner, and explain exclusions. Keep reused solutions within
+current Canic/SNS scope and published Platform boundaries. Qualify the new
+implementation against the current contract.
 
 ## Product purpose
 

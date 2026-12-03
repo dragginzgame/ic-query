@@ -2,6 +2,14 @@
 
 Release group: `topology`. Package: `ic-query-topology` (formerly `ic-topology`).
 
+## [0.110.17] - Unreleased
+
+### 📚 Documentation
+
+- Clarify when topology work can use current report contracts and tests, when
+  legacy research is needed, and when an existing revision-pinned record applies.
+  [#8 — Define when report changes require predecessor research](https://github.com/dragginzgame/ic-query/issues/8)
+
 ## [0.110.16] - 2026-11-29
 
 ### 🔧 Tooling

@@ -3,6 +3,14 @@
 Release group: `sns-migration`. Package: `ic-query-sns` (formerly `ic-sns-migration`).
 The delivery group and historical ledger path remain stable through this rename.
 
+## [0.105.17] - Unreleased
+
+### 📚 Documentation
+
+- Clarify the predecessor research triggers and revision attribution for
+  migration report changes.
+  [#8 — Define when report changes require predecessor research](https://github.com/dragginzgame/ic-query/issues/8)
+
 ## [0.105.16] - 2026-11-29
 
 ### 🔧 Tooling
