@@ -2,7 +2,7 @@
 
 Release group: `query`. Package: `ic-query`.
 
-## [0.104.17] - Unreleased
+## [0.104.17] - 2026-12-03
 
 ### 🔧 Tooling
 
