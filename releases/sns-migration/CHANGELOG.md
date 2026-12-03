@@ -3,7 +3,7 @@
 Release group: `sns-migration`. Package: `ic-query-sns` (formerly `ic-sns-migration`).
 The delivery group and historical ledger path remain stable through this rename.
 
-## [0.105.17] - Unreleased
+## [0.105.17] - 2026-12-03
 
 ### 🔧 Tooling
 
