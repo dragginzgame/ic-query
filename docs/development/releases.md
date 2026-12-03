@@ -45,7 +45,8 @@ formatting, strict Clippy, Rustdoc, tests and affected consumer obligations.
 On eligible Linux hosts, canonical candidate product evidence is executed once
 and freshly admitted for subsequent groups; current-version CLI process tests
 remain separate. Other environments use current-source checks. The
-[setup guide](setup.md#focused-validation-and-qualification) owns qualification.
+[qualification reference](release-qualification.md#release-validation-selection)
+describes the checks and retained evidence.
 Metadata checks bind the passed source and exact payload;
 publication separately requires a clean source at its annotated group tag and
 uses Cargo's normal package verification. Hosted CI remains asynchronous.

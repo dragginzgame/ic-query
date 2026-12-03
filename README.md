@@ -3,6 +3,34 @@
 A Cargo workspace for read-only IC evidence supporting Canic application topology,
 uptime and subnet maintenance, with a separately scoped SNS migration library.
 
+## Install
+
+On Linux x86-64 or Apple Silicon, use Rust 1.100.0 or newer, Cargo and network
+access. Keep Cargo's installation bin directory on your PATH.
+
+```bash
+cargo install ic-query-cli --version 0.105.32 --locked
+icq --version
+```
+
+Expect `icq 0.105.32`.
+
+## Your first session
+
+Look up the ICP ledger canister's subnet on mainnet. This read is anonymous.
+
+```bash
+icq topology canister show ryjl3-tyaaa-aaaaa-aaaba-cai
+```
+
+The report shows the ledger principal on the `Canister:` line and its
+registered subnet principal on the `Subnet:` line. It also shows the NNS
+Registry source, observation time and query signature verification status.
+The subnet mapping is routing evidence. See the
+[placement contract](docs/design/canister-placement.md) for its guarantees.
+
+## Technical reference
+
 The libraries use the family names `ic-query-topology` and
 `ic-query-sns`. Rust imports are `ic_query_topology` and `ic_query_sns`;
 `ic-query-cli` and the `icq` binary keep their names. This is a hard cut with no
@@ -106,32 +134,10 @@ the published legacy CLI `0.104.1`. Current group versions and delivery history
 are in the group ledgers.
 GitHub delivery does not imply crates.io publication or waive consumer migration.
 
-After preparing the tools described in [setup](docs/development/setup.md):
-
-```bash
-make fetch-dependencies
-make deps-list
-toko-cloc -d 0
-make qualify-cli
-cargo run --locked -p ic-query-cli -- --help
-cargo run --locked -p ic-query-cli -- topology subnet list --json
-cargo run --locked -p ic-query-cli -- topology canister show \
-  ryjl3-tyaaa-aaaaa-aaaba-cai --json
-```
-
-`make deps-update` explicitly updates dependencies. `make check` is the aggregate
-validation gate; use the focused commands in setup during ordinary work.
-
-Placement queries access mainnet. A subnet mapping does not prove canister
-existence or uptime, and verified query signatures do not make the returned
-Registry value consensus-certified. No custom endpoint or trust-root override is
-accepted. The subnet report authenticates returned node-key identities but does
-not establish complete Registry membership, node liveness or capacity.
-
 - [Architecture and open report decisions](docs/design/0.104-restart.md)
 - [Using topology evidence for Canic decisions](docs/usage/topology.md)
 - [Canic integration boundary](docs/design/canic-consumption.md)
-- [Development and qualification](docs/development/setup.md)
+- [Contributor setup and daily commands](docs/development/setup.md)
 - [Release-group notes](CHANGELOG.md)
 - [CLI release notes and copyable examples](releases/cli/CHANGELOG.md)
 - [Local agent instructions](AGENTS.md)

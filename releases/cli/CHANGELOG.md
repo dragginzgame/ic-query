@@ -2,6 +2,15 @@
 
 Release group: `cli`. Package: `ic-query-cli` (binary `icq`).
 
+## [0.105.33] - Unreleased
+
+### 📚 Documentation
+
+- Add a published CLI install and a read-only first query to the README.
+  Start contributor setup with prerequisites and daily commands, with release
+  qualification and supplier evidence in linked references.
+  [#7 — Give new users a first session and contributors a focused setup guide](https://github.com/dragginzgame/ic-query/issues/7)
+
 ## [0.105.32] - 2026-11-29
 
 ### 🔧 Tooling
