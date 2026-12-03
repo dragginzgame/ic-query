@@ -2,6 +2,16 @@
 
 Use the [release guide](releases.md) to deliver a release and the [setup guide](setup.md) for daily checks.
 
+## Latest release evidence
+
+Batch `batch-dhIk9qPt` published topology 0.110.17, SNS 0.105.17, umbrella
+0.104.17 and CLI 0.105.33 on 2026-12-03. The batch completed at
+`c14e46f80e03841d061ebface94c1528a0734ce5` in 626.2 seconds. Linux product
+validation ran once and was admitted for the other three groups. Each
+downloaded crate matched its registry checksum and annotated GitHub tag commit.
+The built CLI reports `icq 0.105.33`.
+[Hosted CI run](https://github.com/dragginzgame/ic-query/actions/runs/47184360485)
+
 ## Release validation selection
 
 [Query #3 — Select affected Query packages and consumers](https://github.com/dragginzgame/ic-query/issues/3)

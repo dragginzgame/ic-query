@@ -9,11 +9,11 @@ On Linux x86-64 or Apple Silicon, use Rust 1.100.0 or newer, Cargo and network
 access. Keep Cargo's installation bin directory on your PATH.
 
 ```bash
-cargo install ic-query-cli --version 0.105.32 --locked
+cargo install ic-query-cli --version 0.105.33 --locked
 icq --version
 ```
 
-Expect `icq 0.105.32`.
+Expect `icq 0.105.33`.
 
 ## Your first session
 
@@ -37,7 +37,7 @@ The libraries use the family names `ic-query-topology` and
 old-name aliases. The SNS name permits future expansion; its current reports
 remain selected ICRC balances and SNS neuron evidence for migration.
 
-The four-crate delivery is published as of 2026-11-29.
+The four-crate delivery is published as of 2026-12-03.
 [Qualification and setup](docs/development/setup.md)
 records the hosted checks and installed CLI smoke observations. Resume product
 work for a concrete Canic decision or migration evidence requirement. Dragginz
@@ -49,10 +49,10 @@ are unchanged; the umbrella deliberately replaces the legacy library API.
 
 | Package | Version | Responsibility |
 | --- | --- | --- |
-| `ic-query` | 0.104.16 | Thin umbrella with optional `topology` and `sns` re-exports; empty defaults |
-| `ic-query-topology` | 0.110.16 | Infrastructure topology, capabilities, resources, costs and changes for Canic decisions |
-| `ic-query-sns` | 0.105.16 | Selected ICRC account balances and SNS neuron evidence; future SNS capabilities require explicit contracts |
-| `ic-query-cli` (`icq`) | 0.105.32 | Parsing, process IO and presentation through compile-time adapters to specialist libraries |
+| `ic-query` | 0.104.17 | Thin umbrella with optional `topology` and `sns` re-exports; empty defaults |
+| `ic-query-topology` | 0.110.17 | Infrastructure topology, capabilities, resources, costs and changes for Canic decisions |
+| `ic-query-sns` | 0.105.17 | Selected ICRC account balances and SNS neuron evidence; future SNS capabilities require explicit contracts |
+| `ic-query-cli` (`icq`) | 0.105.33 | Parsing, process IO and presentation through compile-time adapters to specialist libraries |
 
 The four-crate workspace keeps the specialist libraries independent. The umbrella
 is an optional convenience; direct specialist dependencies remain supported.
@@ -60,7 +60,7 @@ is an optional convenience; direct specialist dependencies remain supported.
 an explicit breaking cut. See the [migration notes](releases/query/CHANGELOG.md).
 
 ```toml
-ic-query = { version = "0.104.16", features = ["topology", "sns"] }
+ic-query = { version = "0.104.17", features = ["topology", "sns"] }
 ```
 
 Use `ic_query::topology` and `ic_query::sns`. No feature means no specialist
