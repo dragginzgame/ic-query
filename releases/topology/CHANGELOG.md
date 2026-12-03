@@ -2,7 +2,7 @@
 
 Release group: `topology`. Package: `ic-query-topology` (formerly `ic-topology`).
 
-## [0.110.17] - Unreleased
+## [0.110.17] - 2026-12-03
 
 ### 🔧 Tooling
 
