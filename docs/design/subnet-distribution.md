@@ -1,7 +1,5 @@
 # Selected-subnet provider and data-center distribution
 
-Status: implemented native report and CLI action using published Platform 0.33.5.
-
 ## Canic decision and scope
 
 Expose which providers and registered locations a selected subnet depends on,

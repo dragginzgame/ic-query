@@ -9,13 +9,10 @@ has capacity or should be moved. It is not a complete subnet/node inventory.
 
 ## Source and boundary
 
-Use Platform 0.34.7's `native-read` and Protocol 0.2.6's `registry-placement`
-capabilities. This report originally adopted published Platform 0.32.3's
-`GetSubnetForCanisterRequest` and `GetSubnetForCanisterResponse`; their source
-contract remains unchanged. The workspace also uses published Platform's
-[decoder integration](subnet-configuration.md) for additional subnet
-configuration reports. That does not expand this placement lookup or authorize
-Query-owned external protocol definitions.
+The report uses Platform `native-read` and Protocol `registry-placement`.
+The source contract carries forward the original
+`GetSubnetForCanisterRequest` and `GetSubnetForCanisterResponse` shapes.
+Platform owns transport and authentication. Protocol owns the wire projection.
 
 - Endpoint: `https://ic0.app`, mainnet only in this first slice.
 - Canister: `rwlgt-iiaaa-aaaaa-aaaaa-cai` (NNS Registry).
@@ -55,12 +52,12 @@ or clock errors. Preserve supplier errors and Registry text; do not infer
 not-found or downtime by parsing diagnostic strings. Never emit a partial report.
 
 Transport, deadline and clock failures are carried by `PlacementError::Read` using
-the shared `ReadError`. This unpublished Rust API cleanup preserves schema-1 JSON;
-see the [subnet contract](subnet-observation.md) for the shared policy and its limits.
+the shared `ReadError`. The JSON report uses schema 1.
+See the [subnet contract](subnet-observation.md) for the shared policy and its limits.
 
 ## CLI and qualification
 
-Implement `icq topology canister show CANISTER_ID`, with `--json` for machine output.
+`icq topology canister show CANISTER_ID` accepts `--json` for machine output.
 CLI commands name the inspected entity (`canister` or `subnet`); this canister
 report currently supplies routing placement only.
 Bare namespaces and explicit help are local and successful; missing or invalid
@@ -71,6 +68,3 @@ Qualify source-response projection, malformed and over-budget replies, empty
 subnet and Registry rejection, exact JSON values and CLI argument/help contracts.
 Fixtures do not prove live availability or cryptographic verification. Keep a
 live mainnet smoke observation separate from repeatable offline tests.
-
-This is a new `ic-query-topology` API and new `icq topology` command. It does not restore
-legacy `icq nns ...` syntax or retire legacy caller and retained-data obligations.

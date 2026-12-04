@@ -8,7 +8,7 @@ an uptime measurement.
 
 ## Source and claims
 
-Use Platform 0.34.7's native `ReadClient::read_subnet`. This performs a fresh
+The report calls Platform's native `ReadClient::read_subnet`. This performs a fresh
 subnet-scoped read-state request and
 verifies its certificate against the built-in mainnet root, including delegation
 authority for the selected subnet. No generic CBOR decoder, external type mirror
@@ -19,8 +19,8 @@ Platform requests `/subnet/<id>` and `/time` through
 subnet ID, optional subnet type and node-key identities. It excludes subnet keys and
 canister ranges: a subnet's own attestation is not NNS authorization to route a
 canister to that subnet. The existing Registry placement report remains separate.
-See the supplier's
-[native contract](https://docs.rs/ic-platform/0.34.7/ic_platform/native/struct.ReadClient.html#method.read_subnet).
+See the [registry supplier selection](../development/supplier-provenance.md#registry-supplier-selection)
+for the workspace's locked version.
 
 The native projection does not expose a proof that its enumerated nodes constitute
 complete Registry membership. The report therefore sets `membership_complete`
@@ -67,13 +67,12 @@ both text and JSON operations.
 Offline tests cover source identity, deterministic order, empty/duplicate
 observations, the exact node bound, over-limit refusal, raw JSON evidence,
 transport/deadline failures, pure rendering and argument/help behavior. These
-fixtures do not prove cryptographic validity or live availability. Live read-state
-observations are separate smoke checks; hosted macOS qualification remains pending.
+fixtures exercise Query's projection and failure handling. Live read-state
+smoke checks and revision-bound hosted results are recorded separately.
+[Release qualification](../development/release-qualification.md#latest-release-evidence)
 
-The unpublished placement API now wraps shared read failures in
-`PlacementError::Read(ReadError)`; its schema-1 JSON is unchanged. The in-workspace
-CLI and tests migrate together. No persisted format reset or legacy CLI
-compatibility adapter is introduced by this internal ownership cleanup.
+The placement API wraps shared read failures in
+`PlacementError::Read(ReadError)`. See its [schema-1 report contract](canister-placement.md#contract).
 
 ## Observed subnet type
 

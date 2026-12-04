@@ -1,7 +1,5 @@
 # Registered subnet inventory
 
-Status: implemented using published Platform 0.33.0.
-
 `icq topology subnet list [--json]` enumerates the NNS Registry's registered
 subnet IDs so Canic can select candidates for subsequent topology inspection.
 It does not identify which subnets admit a particular application's deployment,

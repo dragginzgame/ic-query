@@ -1,18 +1,14 @@
 # Selected cloud-engine topology
 
-Status: implemented using published `ic-platform-protocol` 0.2.6 under
-the [registry supplier selection](../development/setup.md#certificate-time-supplier).
-Protocol and Query now share published Types 0.21.2, removing the principal-byte
-bridge. Principal JSON and bytes remain unchanged; Rust consumers must align
-their Types source before rebuilding. Direct Protocol error
-consumers must align their dependency source. Platform 0.34.7 supplies native
-transport; tests replay the portable supplier corpus. The original projection was supplied
-by [Platform #168](https://github.com/dragginzgame/ic-platform/issues/168).
+Query uses the bounded Protocol projection and shares canonical Types principals
+with Protocol. Platform supplies native transport. Tests replay the portable
+supplier corpus.
+[Registry supplier selection](../development/supplier-provenance.md#registry-supplier-selection)
 
-The patch changes the public payload types of `EngineError::Encode` and
-`EngineError::Decode`; callers matching those payloads must use the protocol
-crate's types. Query-owned report fields and schema remain unchanged. Existing
-report evidence needs no reset for this codec change.
+The 0.2.6 Protocol migration retired the principal-byte bridge and moved the
+public payloads of `EngineError::Encode` and `EngineError::Decode` to Protocol
+types. It preserved principal bytes, JSON and retained report evidence.
+[Platform #168 — Selected cloud-engine topology projection](https://github.com/dragginzgame/ic-platform/issues/168)
 
 ## Canic decision and scope
 
@@ -202,10 +198,12 @@ independently assembled from IDL/binary-format facts, rather than copied from
 Platform's regression tests. DTO-generated frames separately exercise Query's
 admission boundaries and largest supported node lists.
 
-After installing `icq` on PATH, text and JSON selected-engine calls both exited 0.
-The example above still returned four engine-record nodes and four Registry-copy
+In the 2026-11-15 smoke check, text and JSON selected-engine calls both exited 0.
+The example returned four engine-record nodes and four Registry-copy
 nodes, with empty set differences. JSON completion was observed at Unix second
 1794735329 in 0.45 seconds. A deliberately unknown ID produced `not_returned` and
 exit 0 at Unix second 1794735335. All calls used the fixed endpoint/canister and
-verified query policy above. This is source smoke evidence, not proof of live
-nodes, copied-state freshness or qualification of this pending batch on macOS.
+verified query policy above. The smoke checks cover the returned records at the
+observation times. See the
+[release qualification record](../development/release-qualification.md#latest-release-evidence)
+for hosted checks by release commit.

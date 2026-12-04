@@ -34,7 +34,10 @@ help:
 	  'doc-links-check     Check local documentation file links' \
 	  'toko-tooling-check  Admit Cargo pin, members, lockfile and snapshot' \
 	  'install-tools       Prepare shared host and Rust developer tools'
-	@printf '%s\n' 'release-minor RELEASE_GROUP=topology  Release and publish topology' 'release-minor RELEASE_GROUP=query     Release and publish the umbrella' 'release-patch RELEASE_GROUP=sns-migration  Release and publish migration evidence' 'release-patch RELEASE_GROUP=cli       Release and publish the CLI'
+	@printf '%s\n' \
+	  'release-patch RELEASE_GROUP=cli  Example for a compatible CLI-only release' \
+	  'Release groups: topology, sns-migration, query, cli' \
+	  'Choose the version increment by compatibility. See docs/development/releases.md.'
 
 check:
 	+@$(if $(strip $(PACKAGE)),$(MAKE) --no-print-directory validate-common clippy rustdoc test,bash scripts/ci/validation.sh full)

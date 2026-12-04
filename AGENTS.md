@@ -7,17 +7,8 @@ records the adopted payload; never hand-edit it or managed files under
 
 ## Task entrypoints
 
-Start with the contract for the report you are changing:
-
-| Task | Contract |
-| --- | --- |
-| Identify a canister’s subnet or compare placements | [Canister placement](docs/design/canister-placement.md) · [Placement collection](docs/design/placement-collection.md) |
-| Inspect subnet membership, nodes or configuration | [Membership](docs/design/subnet-membership.md) · [Nodes](docs/design/subnet-nodes.md) · [Configuration](docs/design/subnet-configuration.md) |
-| Interpret subnet metrics, activity or progress | [Metrics](docs/design/subnet-metrics.md) · [Activity](docs/design/subnet-activity.md) · [Progress](docs/design/subnet-progress.md) |
-| Change Cloud Engine or SNS reports | [Marketplace](docs/design/cloud-engine-marketplace.md) · [Engine topology](docs/design/cloud-engine-topology.md) · [SNS migration evidence](docs/design/migration-evidence.md) |
-
-For another report, use the [design index](docs/design/0.104-restart.md) to locate
-its contract. For CLI usage, start with the [first session](README.md#your-first-session).
+Start with the affected contract in the [report index](docs/design/0.104-restart.md#report-index).
+For CLI usage, start with the [first session](README.md#your-first-session).
 The [changelog](CHANGELOG.md) records delivered changes.
 
 Add reports only for concrete Canic decisions with a source contract. Preserve source,
@@ -119,8 +110,10 @@ SNS longevity or Foundation changes is not an established external fact.
 
 ## Delivery and publication
 
-In IC Query, a maintainer request to “push” product changes authorizes version preparation,
-release notes, GitHub delivery and crates.io publication for the affected, qualified groups.
+Deploy delivers the prepared group version to GitHub, then publishes eligible
+packages at that version. In IC Query, a maintainer request to “push” product
+changes also authorizes version preparation, release notes, GitHub delivery
+and crates.io publication for the affected, qualified groups.
 Honor narrower requests. Publish migration reports in `sns-migration`. Use a patch for
 compatible follow-ups and a minor for incompatible pre-1.0 contracts. Never reuse a
 delivered version. Qualify available registry dependencies before publication. Coordinate
@@ -148,6 +141,6 @@ it. Current release and archive qualification are owned by the setup/release
 guides; do not revive the initial blanket publication deferral.
 
 Support Linux x86-64 and macOS ARM64. The
-[setup guide](docs/development/setup.md#focused-validation-and-qualification)
-records the successful hosted checks and their source commit; keep qualification
-claims bounded to the contracts and inputs actually checked.
+[release qualification reference](docs/development/release-qualification.md#latest-release-evidence)
+records hosted checks and their source commit. Bound qualification claims to the
+contracts and inputs actually checked.

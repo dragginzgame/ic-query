@@ -132,8 +132,9 @@ unit/process tests (including the new output and command contracts), Clippy for
 both affected packages/all targets, Rustdoc with warnings denied, formatting,
 snapshot admission and local documentation links. The patch review retained
 the existing leaf owners, no added supplier package or generic collection layer,
-and no persistent/background machinery. Prior hosted qualification does not
-qualify this addition on macOS; that remains for the next delivery gate.
+and no persistent/background machinery. The
+[release qualification record](../development/release-qualification.md#latest-release-evidence)
+tracks hosted checks by release commit.
 
 One separate live read of subnet
 `tdb26-jop6k-aogll-7ltgs-eruif-6kk7m-qpktf-gdiqx-mxtrf-vb5e6-eqe`

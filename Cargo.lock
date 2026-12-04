@@ -730,9 +730,9 @@ dependencies = [
 
 [[package]]
 name = "ic-platform"
-version = "0.35.2"
+version = "0.35.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ca45a4286cadb593524125bfa78d704d1e0febc6dce25526968904916a6b28a3"
+checksum = "add0ef6cb51fd476e0cd918c7c1771f3e394f0344a4e531252736c3ead68dfff"
 dependencies = [
  "curve25519-dalek",
  "ed25519-dalek",
@@ -1873,9 +1873,9 @@ dependencies = [
 
 [[package]]
 name = "toko-tooling"
-version = "0.47.5"
+version = "0.47.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "87229a77e2ccb49159f3cfc5adbaa2c2a01ad8a6473a34608a863771e56490d4"
+checksum = "7c5c3b933f0dfd2991fccb69e2b792f8b5327cc36043deab48564eba64d0b8fb"
 
 [[package]]
 name = "tower"

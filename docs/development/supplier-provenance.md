@@ -1,20 +1,28 @@
 # Query supplier provenance
 
-Use the [setup guide](setup.md) to prepare the current checkout. This page retains the supplier adoption and tooling records for their stated revisions.
+Use the [setup guide](setup.md) to prepare the current checkout.
+
+## Registry supplier selection
+
+The workspace selects Platform `native-read`, bounded Protocol codecs and
+canonical Types. Read the compatible requirements in the manifest and the exact
+versions in the lockfile. The portable topology corpus records its upstream
+fixture revision and coverage.
+[Cargo.toml](../../Cargo.toml) · [Cargo.lock](../../Cargo.lock) · [Portable fixture provenance](../../crates/ic-query-topology/src/tests/README.md)
 
 ## Certificate-time supplier
 
-The selected delivery is topology 0.108.0 and CLI 0.105.10 to crates.io
-and GitHub. Registry inspection on 2026-11-16 confirmed non-yanked Platform
-0.34.7, Protocol 0.2.6 and Types 0.21.2. That delivery selected these registry versions;
-no sibling checkout is required. The unchanged SNS shell is outside this batch.
+### November 2026 migration history
 
-Query and the CLI share published Types 0.21.2 with Protocol and certificate
-authentication. Legacy Types 0.20.4, Platform 0.33.7, Agent and their identity/class
-bridges are retired. The optional canister-signature and native-signed features
-are not selected. The thiserror requirement remains compatible at 2.0.18.
+The topology 0.108.0 and CLI 0.105.10 migration selected Platform
+0.34.7, Protocol 0.2.6 and Types 0.21.2. Registry inspection confirmed their
+availability on 2026-11-16.
 
-The current hard cut adapts the supplier's delivered patch and 313-frame corpus
+Query and the CLI shared Types 0.21.2 with Protocol and certificate
+authentication. The migration retired legacy Types 0.20.4, Platform 0.33.7,
+Agent and their identity and class bridges.
+
+The migration adapted the supplier's delivered patch and 313-frame corpus
 at revision `53efb18ccd31f4ed7ec6f611488fe27820fbd0ef`, resolving the fixture gap
 in [Platform #10](https://github.com/dragginzgame/ic-platform/issues/10).
 Query owns the fixed endpoint, pinned mainnet root/subnet, 20-second whole-read
@@ -42,8 +50,7 @@ both passed certificate-time admission. These are bounded smoke observations,
 not uptime evidence. Formatting, local links and tooling admission also passed.
 macOS and publication qualification remain separate.
 
-The following validation and probe records describe earlier selections, not the
-current hard-cut qualification.
+### Earlier validation and probes
 
 The registry adoption passed the complete local Linux validation stages on
 2026-11-16: strict all-target Clippy, Rustdoc, 184 tests, formatting, local
@@ -57,9 +64,9 @@ The adoption passed all 48 CLI unit/process tests, strict all-target CLI Clippy,
 formatting, documentation links and snapshot/Cargo admission on Linux x86-64.
 The supported updater also admitted the selected host and Rust developer tools.
 
-Prepared topology 0.108.0 and CLI 0.105.10 archives passed a combined
-`cargo publish --dry-run --locked --allow-dirty -p ic-topology -p ic-query-cli`
-on 2026-11-16, including verification of the CLI against the packaged topology
+On 2026-11-16, archives for topology 0.108.0 (then `ic-topology`) and CLI
+0.105.10 passed a combined Cargo publication dry run, including verification
+of the CLI against the packaged topology
 crate. Final-version CLI process tests and documentation admission also passed.
 No upload or Git delivery occurred in that earlier preparation. The current
 [release adapter](releases.md) now exposes the required shared release and
@@ -68,23 +75,20 @@ publication entrypoints; final source and archive admission occur during deliver
 The subsequent registry update to Platform 0.34.6, Protocol 0.2.5 and Types
 0.21.2 passed all 184 topology/CLI tests, strict all-target Clippy, formatting,
 documentation links and snapshot/Cargo admission on Linux x86-64 on 2026-11-16.
-Only these three supplier packages changed in the lockfile. Adoption remains
-partial: legacy Platform 0.33.7 still supplies transport, remaining readers and
-fixture encoding, and the portable-fixture issue below remains open.
+Only these three supplier packages changed in the lockfile. At that checkpoint,
+legacy Platform 0.33.7 still supplied transport, some readers and fixture
+encoding. The later portable-corpus migration resolved the fixture gap.
 
 The earlier Platform 0.34.5 / Protocol 0.2.4 hard-cut probe compiled topology
 and the CLI against registry packages on Linux x86-64, with one Types 0.21.1 and
 no Agent or legacy Platform edge. It adapted the supplier's
 [consumer patch and qualification](https://github.com/dragginzgame/ic-platform/blob/1e92703bc803b81dbe1e3d815fd1077d440d62b4/docs/qualification/query-hard-cut.md)
-in disposable validation storage only; the working implementation is not migrated.
-The supplier patch requires its unpublished `engine-view-consumer` fixture crate
-for availability, prices, engine and placement tests. Removing that sibling
-dependency makes test compilation fail with unresolved fixture imports. Completing
-the cut requires portable fixture inputs or a published supplier fixture API,
-tracked in [Platform #10 — Provide portable fixtures for Query's registry-only Platform hard cut](https://github.com/dragginzgame/ic-platform/issues/10),
-then qualification here; the supplier's passing local-path run does not establish
-registry-only consumer qualification. Do not retain the legacy dev dependency,
-import a direct Candid dependency or remove regression coverage to bypass this gap.
+in disposable validation storage. That probe depended on the unpublished
+`engine-view-consumer` fixture crate for availability, prices, engine and
+placement tests. Removing the sibling dependency caused unresolved fixture
+imports. The later portable-corpus migration retained those tests and completed
+registry-only consumer qualification.
+[Platform #10 — Provide portable fixtures for Query's registry-only Platform hard cut](https://github.com/dragginzgame/ic-platform/issues/10)
 
 The earlier local identity migration passed 184 workspace tests and strict all-target Clippy
 on Linux x86-64. The supplier's subsequent 0.34.1 version alignment is requalified
@@ -105,9 +109,14 @@ in the [CLI ledger](../../releases/cli/CHANGELOG.md), using actual public IDs.
 This follows the installed baseline and its pinned
 [group changelog policy](https://github.com/dragginzgame/toko-tooling/blob/5dd76be2840958cdb8c00f7d34f0a40e4a9e718c/rules/changelogs.md#release-group-changelogs-and-shared-history).
 
-The current checkout selects Toko Tooling **0.47.5**. The exporter verified
-the crates.io archive against the lockfile and refreshed the 0.47.0 snapshot.
-`make deps-list` lists the four product groups from the root workspace.
+The workspace selects Toko Tooling **0.47.7**. The exporter verified the
+crates.io archive against the lockfile and updated the installed baseline from
+0.47.5. All 85 selected files are verified by the
+[snapshot receipt](../../.toko-tooling.snapshot). The refresh changed the
+baseline and receipt.
+
+### Earlier qualification
+
 The publication adapter resolves relative evidence paths independently of
 `CDPATH`. A local CLI `publish-check` with a conflicting directory in `CDPATH`
 wrote selection evidence under the checkout and stopped at source admission.
@@ -119,11 +128,7 @@ that conflicts with the caller. The
 target guards in Query's Rust source, Cargo manifests or build configuration.
 The existing `cfg` predicates select unit-test modules and the umbrella's
 optional exports. The workspace Clippy table allows the blank line required
-after the mainnet read adapter headers. The current archive SHA-256 is:
-
-```text
-87229a77e2ccb49159f3cfc5adbaa2c2a01ad8a6473a34608a863771e56490d4
-```
+after the mainnet read adapter headers.
 
 On 2026-11-21, `make qualify-release-reuse` passed on Linux using the working
 lockfile in `target/reuse-qualification/sequence.zJzRTN`. The fixture rejected
@@ -183,36 +188,12 @@ commands, inventory parsing and listed-file hashing. The existing Cargo sealer
 also receives the supplier's stricter record admission; Query does not select
 the new generic non-Cargo mode or add a local proof cache.
 
-The shared batch summary reads retained journals without replaying a release:
-
-```bash
-make release-batch-summary BATCH=batch-1DEFBf5T
-```
-
-This requires that named batch's local retained evidence. The adoption check
-reproduced 601.9s versus 603.7s for its preceding matching batch and verified the
-intent and timing journal hashes were unchanged. Older journals lack the new
-Cargo package-count observations, so the summary correctly reports those counts
-as unrecorded. This is historical readback, not a 0.45.3 deployment benchmark.
-
-Local 0.45.3 adoption qualification on 2026-11-18 passed snapshot/tool admission,
-documentation links, workflow lint, all 32 diagnostic assertions and all 31
-release-wiring assertions. Native fixture `sequence.US8m4y` passed the four groups
-in 126/43/41/40s with one execution and three reuses of the same candidate proof.
-It also passed isolated CLI dispatch, missing/tampered evidence refusal,
-seal-output recovery, corrupted-proof re-execution, environment invalidation,
-failed-product recovery and setup/check-only recovery. Final complete admission
-reused the proof in 38s. Metadata delivery and installation effects were simulated;
-no publication ran. The fixture used the existing working selections of Platform
-0.34.16 and smallvec 1.16.6, with package-cache waits observed, so these are not
-controlled comparisons with the published 0.45.0 batches.
-
-The SNS reuse sample took 13.96s for product admission. Its initial/final observer
-commands took 0.95/0.95s, listed-file hashing 5.32/5.27s, inventory JSON processing
-0.91/0.003s and proof lookup 0.028s. These nested intervals demonstrate the new
-timing breakdown and retained hashing; they do not establish a deployment speedup.
-The supplier's exact-byte JSON reuse operates inside the shared runner, with no
-Query-owned cache or weakened admission boundary.
+The 2026-11-18 Tooling 0.45.3 adoption check verified that batch summaries left
+the retained intent and timing journals unchanged. Older journals reported
+missing Cargo package counts as unrecorded. The native fixture executed one
+product proof and reused it for the other three groups. It covered evidence
+refusal, invalidation and recovery with simulated delivery. Use the
+[release guide](releases.md#batch-recovery) to inspect a retained batch.
 The baseline also clarifies asynchronous hosted
 CI for delivery, one-tier qualification package layout and independent compatible
 thiserror selection. Query has no separate qualification packages, and its
@@ -220,7 +201,7 @@ thiserror requirement is compatible rather than an exact fleet-wide hold.
 Version 0.44.9 makes named-supplier adoption cover product, dev/build and
 qualification callers by default. Query's maintained manifests and lockfile
 were inventoried; no independent qualification workspace exists. Platform
-adoption was partial at that revision; the current hard cut above adopts the
+adoption was partial at that revision; the later certificate-time migration adopted the
 fixture delivery from Platform #10.
 The working-tree update to Platform 0.34.5, Protocol 0.2.4 and Toko Tooling
 0.44.9 passed 184 topology/CLI tests, strict all-target topology Clippy,

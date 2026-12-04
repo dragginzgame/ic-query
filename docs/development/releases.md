@@ -1,41 +1,42 @@
 # Releasing Query
 
+Deploy delivers the current prepared version to GitHub first, then publishes
+that same version of each selected crates.io-eligible package. Private packages
+finish at GitHub. Start the next version when the next batch of work begins. The
+numbered pending changelog entry selects the version before deployment; the
+release command must produce exactly that number. For a Git-delivered tag with
+publication outstanding, resume its publication at the existing version.
+
 The shared Toko Tooling runners own frozen source capture, version transactions,
 commits, annotated tags, atomic pushes and publication attempt records. Query's
 `scripts/release.sh` owns group selection, the complete local gate, source-bound
 receipts and its fixed direct-delivery policy. Each of topology, sns-migration,
 query and cli must be selected explicitly; an absent group cannot publish all packages.
 
-The family-name cutover maps `topology` to `ic-query-topology` and
-`sns-migration` to `ic-query-sns`. The group names, ledger paths and prior tags
-remain stable; old registry packages are not aliases and will not be republished
-under the new names. The first renamed library releases used minors
-(topology 0.110.0, SNS 0.105.0); the unchanged CLI contract advanced to 0.105.15.
-Release both renamed libraries before the CLI, then update downstream package
-names and Rust imports. Retained report evidence requires no reset.
-The new umbrella follows the specialist libraries: `query` advances the published
-legacy 0.103.1 baseline to 0.104.0 with an explicit minor release. That cutover
-used `topology,sns-migration,query` with the minor runner, reconciliation, then
-`cli` with the patch runner. The umbrella's own ledger defines legacy
-feature/module retirement; no automatic legacy-data migration is claimed.
-
 Commit the reviewed implementation and pending notes first. Manifests retain the
 last delivered group versions until the runner advances them. From a clean `main`
-checkout with GitHub push and crates.io credentials available, use:
+checkout with GitHub push and crates.io credentials available, select the
+affected group and the command matching its prepared changelog version.
+For a compatible CLI-only release, run the following command.
+
+```bash
+make release-patch RELEASE_GROUP=cli
+```
+
+This pushes to `origin/main` and publishes the selected group to crates.io.
+After delivery, run `make release-batch-reconcile` with `BATCH` set to the
+identifier printed by the runner.
+
+When all four groups need a coordinated patch release, select them in
+supplier-first order so the specialist crates are available to the umbrella
+and CLI.
 
 ```bash
 make release-patch RELEASE_GROUPS=topology,sns-migration,query,cli
-make release-batch-reconcile BATCH=batch-XXXXXXXX
 ```
 
-The batch identifiers are printed by the runner; use the actual identifiers from
-the run. These commands push to `origin/main` and publish the selected group.
-Topology and migration precede CLI so its dependencies are available. The initial
-migration publication advances the unpublished 0.104.0 baseline to 0.104.1 using
-the standard patch runner. Choose patch/minor/
-major from the selected package's compatibility impact; all use the same gate.
-Mixed increments use separate reconciled batches. Independent groups with the
-same increment can use an explicit supplier-first `RELEASE_GROUPS` roster.
+Use separate reconciled batches for mixed increments. Patch, minor and major
+releases use the same qualification gate.
 
 Setup fetches missing locked dependencies, prepares the declared host/Rust tools
 and metadata editor `ic-build` 0.73.0, then admits their selected payloads. Recovery
@@ -56,8 +57,12 @@ per-shell path setup. Release metadata includes the group ledger, owned Cargo
 manifests and lockfile; the CLI also finalizes the root quick-start heading.
 Unrelated dependency updates are excluded.
 
-Use `make release-batch-status BATCH=...` to inspect an attempt and
-`make release-batch-resume BATCH=...` for its explicit recovery. Never start a new
+## Batch recovery
+
+Use the batch identifier printed by the runner as `BATCH`.
+`make release-batch-status BATCH=...` shows the attempt's state and
+`make release-batch-summary BATCH=...` summarizes its retained journals.
+`make release-batch-resume BATCH=...` resumes the attempt. Never start a new
 upload after an uncertain result without checking registry state and the retained
 publication intent. Batch storage lives under the repository's ignored `target/`
 with compact Git recovery records; normal release does not clean it. Reconciliation
@@ -72,3 +77,17 @@ The fixture substituted a deterministic product gate to test orchestration;
 it did not push or upload and is not product qualification. Each actual release
 still runs Query's complete gate and Cargo's package verification. Hosted macOS
 execution remains separate evidence.
+
+## Package migration history
+
+The library rename kept the existing group names, ledger paths and prior tags.
+The renamed libraries shipped first as `ic-query-topology` 0.110.0 in
+`topology` and `ic-query-sns` 0.105.0 in `sns-migration`. The CLI kept its
+contract and advanced to 0.105.15. Consumers needed to update their dependency
+names and Rust imports. Retained report evidence carried forward.
+
+The umbrella moved from the legacy 0.103.1 API to 0.104.0. That release used a
+minor batch in `topology,sns-migration,query` order, followed by reconciliation
+and a separate CLI patch batch. See the
+[umbrella migration ledger](../../releases/query/CHANGELOG.md) for retired
+features, modules and retained-data obligations.

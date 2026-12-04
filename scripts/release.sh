@@ -103,6 +103,13 @@ case "$1" in
         admit_source
         [[ "$(group_metadata version)" == "${RELEASE_PREVIOUS:?}" ]]
         ledger="$(group_metadata plan | jq -r .changelog)"
+        awk -v version="${RELEASE_VERSION:?}" '/^## / {
+            found = ($0 == "## [" version "]" || $0 == "## [" version "] - Unreleased")
+            exit
+        } END { exit !found }' "$ledger" || {
+            echo "Expected a prepared changelog entry for $RELEASE_VERSION in the selected ledger." >&2
+            exit 1
+        }
         awk -v version="${RELEASE_VERSION:?}" -v previous="${RELEASE_PREVIOUS:?}" -v date="${RELEASE_DATE:?}" \
             -f "$shared/finalize-release-changelog.awk" "$ledger" >/dev/null
         "$make_bin" --no-print-directory tools-check toko-tooling-check

@@ -50,13 +50,11 @@ successful outbound requests. This report neither probes nor changes features.
 
 ## Supplier and report boundary
 
-The latest non-yanked Platform release observed in the Cargo index on 2026-11-15
-was 0.33.7, checksum
-`3e07e0565c70df9222016e93d6f488312176ef5e7036ded60db8b4bc3f61c05f`.
-Its selected `SubnetRecord` decoder exposes membership, version, type and halt
-flags only. The adopted Protocol decoder supplies a separate settings projection;
-the existing borrowed record and its public construction contract stay unchanged.
-Query adds no protobuf decoder or sibling-path dependency.
+Query uses `ic_platform_protocol::registry::decode_subnet_settings` for the
+bounded settings projection. The separate configuration projection supplies
+membership, version, subnet type and halt flags. See the
+[supplier selection](../development/supplier-provenance.md#registry-supplier-selection)
+for the manifest and lockfile that govern the current versions.
 
 Library surface: `subnet::settings::fetch(subnet_id)`. CLI:
 `icq topology subnet settings SUBNET_ID [--json]`. Keep this

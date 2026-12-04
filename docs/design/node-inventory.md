@@ -37,18 +37,18 @@ Do not infer machine class, performance or cost from Node Rewards fields.
 
 ## Published Platform integration
 
-Published Platform 0.33.3 supplies the borrowed `nns_registry_types::protobuf`
-`NodeRecord` and `decode_node_record` for these three fields, using existing
-explicit limits and the get-value envelope. The decoder owns
+Protocol's `registry` module supplies `decode_node_record` for these three
+fields, with explicit limits and the get-value envelope. The decoder owns
 protobuf defaults, optional presence, UTF-8 validation, duplicate singular-field
 refusal and bounded unknown-field skipping. It authenticates nothing and must
 not classify hardware or resolve operator/provider relations.
 
-The stable, non-yanked release was verified on 2026-11-14. Its archive SHA-256 is
+The original Platform 0.33.3 supplier was verified on 2026-11-14.
+Its archive SHA-256 was
 `74c6e194ce3a80487320edef0041e286fd89d6d96e8a9f641811c7e38b856e51`, with packaged
-revision `9035c3f73a9bd8e866737418daa3b741f14e3fad`. It requires Types 0.20.4;
-that release is non-yanked and its source matches 0.20.3 byte-for-byte. Query
-selected that registry Types identity for its original report and Agent boundaries.
+revision `9035c3f73a9bd8e866737418daa3b741f14e3fad`. That release required
+Types 0.20.4, whose source matched 0.20.3 byte-for-byte. Query selected that
+Types identity for the original report and Agent boundaries.
 
 Supplier wire qualification remains with
 [Platform #160 — Add bounded Registry NodeRecord decoding](https://github.com/dragginzgame/ic-platform/issues/160).

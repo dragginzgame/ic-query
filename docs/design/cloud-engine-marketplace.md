@@ -1,12 +1,11 @@
 # Cloud-engine marketplace and available-node evidence
 
-Status: daily prices, separate fee evidence, bounded available-node traversal and
-candidate-to-declaration matching
-are implemented. Price, fee, Registry-copy status and available-page response
-decoding and page-request encoding use published Protocol 0.2.6
-(`cloud-engine-marketplace`). Protocol also supplies empty-request encoding and
-public node classes; Platform 0.34.7 supplies native transport. Public principals
-now share published Types 0.21.2 with Protocol.
+The reports provide daily prices, separate fee evidence, bounded available-node
+traversal and candidate-to-declaration matching. Platform `native-read` supplies
+transport. Protocol's `cloud-engine-marketplace` feature supplies bounded
+argument and response codecs and public node classes. Query and Protocol share
+canonical Types principals.
+[Registry supplier selection](../development/supplier-provenance.md#registry-supplier-selection)
 
 ## Canic decisions and scope
 
@@ -130,8 +129,10 @@ the fixed mainnet endpoint exited 0: 1,444 candidates in 15 pages at Registry-co
 version 65724, with 20 retained declarations. Each candidate matched one
 declaration; the text summarized three matched rows. JSON collection started at
 Unix second 1794731036 and took 3.91 seconds. An independent projection of the
-retained JSON confirmed every match index. These observations do not verify the
-billing algorithm, future availability or the pending batch on other native hosts.
+retained JSON confirmed every match index. These observations cover the selected
+endpoint and sample. See the
+[release qualification record](../development/release-qualification.md#latest-release-evidence)
+for hosted checks by release commit.
 
 ## Price report contract
 
@@ -173,15 +174,12 @@ If prices succeed but the fee fails or the shared deadline expires, retain the
 prices with an explicit fee failure, incomplete status and CLI exit 1. Empty
 successful price lists mean no returned declarations, not free engines.
 
-### Local replacement decoder adoption
+### November 2026 price decoder migration
 
-The registry supplier selection is documented in [setup](../development/setup.md#certificate-time-supplier).
-Protocol owns both price and fee response decoding. Query shares its published Types
-0.21.2 principals and uses Protocol's node class directly, preserving JSON values.
-Candidate matching, report JSON and retained schema-1 evidence remain unchanged.
-`PriceError::Decode` now carries Protocol's typed error; Rust consumers matching
-that payload must migrate with the next incompatible topology release. No fallback
-decoder is retained. Empty-request encoding and its error remain with old Platform.
+During the migration, price and fee response decoding moved to Protocol first.
+The final integration also moved empty-request encoding to Protocol.
+`PriceError::Decode` carries Protocol's typed error. The move preserved
+candidate matching, report JSON and retained schema-1 evidence.
 
 Rechecked frozen legacy admission and report tests at `5b4951b23c2adfcd3c615961f131e766c4b50283`:
 retain key binding, uniqueness, exact amounts and gross/net checks. Do not restore
@@ -227,7 +225,7 @@ text within the bound. Decode under the price report's codec budgets plus a
 page arguments within 512 bytes. Preserve raw application-error payloads in
 Rust/JSON without rendering them as terminal diagnostics.
 
-### Local pagination codec adoption
+### November 2026 pagination codec migration
 
 The replacement Protocol owns status and page decoding and bounded page-argument
 encoding. Query retains the existing traversal and whole-page admission logic;
@@ -278,16 +276,16 @@ boolean means the copied node record carries a chip ID, not verified attestation
 or usable TEE protection. Node IP addresses, broader Registry mirrors, reward
 analytics, billing history and private reservations are outside this report.
 
-## Published Platform request
+## Marketplace source methods
 
 Supplier delivery is tracked in
 [Platform #166](https://github.com/dragginzgame/ic-platform/issues/166).
 
-Platform 0.33.6 was published on 2026-11-14 and its archive was verified against
+The original Platform 0.33.6 archive was published on 2026-11-14 and verified against
 crates.io SHA-256
 `24586654cc055365afd1c4bfb8dcd8f26f389bedba5cbee3dc722d99fce4a00a`.
-The workspace selects its `cloud-engine-types` feature and `cloud_engine_types`
-module, which supply the following contracts. The page decoder uses a strict
+That version supplied `cloud-engine-types` and `cloud_engine_types`.
+The current Protocol projection retains the following method contracts. Its page decoder uses a strict
 optional success payload: an unknown nested class fails instead of becoming
 `ok null`. It also supports a separate skipped-work limit for unselected IP text.
 Pricing uses the first two methods; availability uses the latter two. Publication

@@ -55,7 +55,8 @@ dev-dependency by every member, with the prescribed machete exemption. Use the
 [tooling selection rule](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/cargo-dependencies.md#toko-tooling-during-dependency-updates)
 if a supported check reports the unused marker. To adopt a new tooling release,
 update the pin and lockfile, run `make toko-tooling-preview` and review the
-selection before running `make toko-tooling-update`.
+selection before running `make toko-tooling-update`. See the
+[snapshot update guide](https://github.com/dragginzgame/toko-tooling/blob/3521358185ba74fd0679450c09b3904315e9ef19/docs/adoption/consuming-snapshots.md#cargo-selection-and-installation).
 
 ## Focused validation and qualification
 
@@ -110,8 +111,8 @@ icp --version
 
 ## Certificate-time supplier
 
-See the [certificate-time supplier record](supplier-provenance.md#certificate-time-supplier)
-for the Platform migration and its qualification.
+See the [registry supplier selection](supplier-provenance.md#registry-supplier-selection)
+for current dependency ownership and the certificate-time migration record.
 
 ## Tooling provenance
 

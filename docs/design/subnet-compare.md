@@ -149,9 +149,11 @@ The subsequent overlap extension passed focused Linux comparison/CLI tests,
 Clippy, rustdoc, formatting and document-link checks on 2026-11-15. A live JSON
 comparison of the same NNS/`brlsh` pair returned complete provider/location
 coverage, seven shared providers and five shared data centers. These are observed
-declarations, not an independence or simultaneity claim. The extension has not
-yet received hosted macOS qualification. Drift review confirmed no extra reads,
-supplier dependency changes, duplicate retained overlap state or changed exit policy.
+declarations, not an independence or simultaneity claim. Drift review confirmed
+no extra reads, supplier dependency changes, duplicate retained overlap state or
+changed exit policy. See the
+[release qualification record](../development/release-qualification.md#latest-release-evidence)
+for hosted checks by release commit.
 
 Local Linux verification on 2026-11-15 passed comparison acquisition/order,
 all 15 component-failure combinations, cancellation at each acquisition and the

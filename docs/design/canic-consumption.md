@@ -1,19 +1,22 @@
 # Consuming topology evidence in Canic
 
-Status: Query collection delivered in topology 0.106.1 and the placement adapter
-delivered in Canic 0.210.0. The explicit two-subnet adapter was delivered in
-Canic 0.211.0. Canic consumes Query; Query has no dependency on Canic.
+Canic consumes Query's topology library. At the inspected Canic revision
+`650c89827f2026890bd45fee92a7acae8ac81849`, Cargo.lock selects registry
+`ic-query-topology` 0.110.17. For a later Canic revision, check its manifest and
+lockfile before assessing Rust compatibility.
+[Inspected Canic lockfile](https://github.com/dragginzgame/canic/blob/650c89827f2026890bd45fee92a7acae8ac81849/Cargo.lock)
 
-Pending Query migration moves public principals to published Types 0.21.2. A read-only
-check of the sibling Canic manifest on 2026-11-16 still selects Query revision
-`0a3eca919f05d777798406087049cc51ab7ae2a8` / topology 0.106.1. Its current pin is
-unaffected by local changes here. Before adopting the next incompatible topology
-release, its adapter must align principal types with the selected Types source
-and requalify calls. The hard cut also changes native transport/codec error
-payloads and cloud-engine class identities, removes unreachable subnet/metrics
-identity errors and adds `ReadError::ClockRange`. Update exhaustive Rust matches
-against topology 0.108.0. JSON is unchanged and needs no retained-evidence reset.
-No Canic source or dependency was changed in this migration.
+### Migration history
+
+The collection shipped in Query topology 0.106.1, the placement adapter in
+Canic 0.210.0, and the two-subnet adapter in Canic 0.211.0. The original Canic
+adapter used Query Git revision `0a3eca919f05d777798406087049cc51ab7ae2a8`.
+
+Topology 0.108.0 moved principals to published Types and changed native
+transport and codec error payloads and cloud-engine class identities. It
+removed unreachable identity errors and added `ReadError::ClockRange`.
+That release required callers to rebuild and check exhaustive Rust matches.
+Its JSON contract and retained evidence carried forward.
 
 ## What the current consumer owns
 
@@ -24,15 +27,10 @@ Its CLI topology module renders declared parent/child application relationships;
 those relationships are distinct from subnet placement, controllers and shared
 provider/data-center infrastructure. Query must not interpret them as equivalent.
 
-The latest inspected checkout HEAD was `df9321fc17c99c93e07d631173200a99c2a890bc`.
-The checkout also contained pending work, including modifications to
-`canic-host/src/store_bootstrap/mod.rs`. Its Store placement
-path uses Agent `fetch_subnet_by_canister`, retains an approved Root subnet and
-checks the created Store's placement. This is an observation of local work, not
-a claim about delivered Canic behavior or a permanent API. No sibling file was
-changed by the inspection.
-Use this current sibling for consumer guidance, not `canic-legacy`. Query's own
-predecessor research remains separately scoped to `ic-query-legacy`.
+That inspection used commit `df9321fc17c99c93e07d631173200a99c2a890bc` and
+included local Store bootstrap edits. The observed Store path retained an
+approved Root subnet and checked placement after creation. Inspect the relevant
+Canic revision before citing its current operation-bound checks.
 
 Query's `placement::fetch` uses Registry `get_subnet_for_canister` with verified
 query signatures and `result_certified = false`. It is diagnostic routing
@@ -59,10 +57,9 @@ The existing reports can support an explicitly requested diagnostic view:
    into controller relationships, deployment approval or a claim of current
    convergence. A successful CLI exit or complete collection is not suitability.
 
-An initial CLI consumer can use `icq` directly; structured integration should
-consume the report types when package delivery is agreed. Packages remain
-`publish = false`: this design does not authorize a registry publication, sibling
-path override, Canic manifest edit or parsing human tables as an API.
+For Rust integration, depend on the published `ic-query-topology` package and
+consume its typed reports. For CLI integration, pass `--json` to the selected
+`icq` report command and handle stdout and the exit status independently.
 
 ### Using the existing CLI today
 
@@ -89,8 +86,12 @@ requirements. Exit 2 reports invalid CLI arguments. A consumer must also handle
 process/IO failures and must not assume every failure contains a report.
 
 Review provider and data-center coverage before interpreting shared counts, then
-consider raw resource observations alongside application demand. Query does not
-yet supply configured resource limits, allocatable headroom or a suitability score.
+consider raw resource observations alongside application demand. When the decision
+needs registered resource limits, Query's `icq topology subnet compare --settings`
+adds two independent Registry reads and increases the asynchronous bound from
+160 to 200 seconds. The declarations describe configured limits. Headroom and
+suitability require separate planning inputs. See the
+[settings comparison contract](subnet-compare.md#optional-registered-settings).
 
 ## Partial results and retained evidence
 
@@ -108,43 +109,23 @@ because its fields resemble a live result. A retained-report adapter needs its
 own bounded input, schema/identity checks, age policy and retirement contract.
 Query adds no storage or background watcher for this integration.
 
-## First Canic adapter
+## Fleet placement diagnostic
 
-A follow-up read-only inspection of the local sibling at HEAD
-`e3e7be86301c377db8b064d2ef914f5cde936265` found `fleet show` already owns optional
-live observations, HTML output and watching, while `fleet status` explicitly owns
-local retained operation progress. Start with a separate, one-shot
-`canic fleet placements` diagnostic rather than silently extending either budget.
-The local Canic implementation now provides this command and selects Query at
-Git revision `0a3eca919f05d777798406087049cc51ab7ae2a8`.
+Canic 0.210.0 delivered `canic fleet placements` as a one-shot diagnostic.
+It uses Canic's configuration resolution to select one configured mainnet fleet.
+The report preserves each slot's name, role, parent and configured canister ID.
+Unbound slots remain visible in the report and require no lookup.
 
-Use Canic's existing configuration resolution and app/fleet selection. Require
-one configured mainnet fleet; do not offer a journal-only fallback. Select its
-explicit `CanisterConfig.id` values in canonical slot-name order, retaining slot,
-role and parent as application declarations. Show unbound slots as unbound and
-make no lookup for them. Retained creation outputs and discovered children are
-outside this first configured-binding view; label that coverage explicitly.
+The Host adapter validates syntax, uniqueness and the 32-ID limit before any
+lookup. For a valid nonempty selection, it calls `placement::collection::fetch`
+once within Query's shared 60-second deadline. Canic retains the typed collection
+alongside its slot mapping and owns the text and JSON envelope and partial exit
+status. An all-unbound fleet returns local slot declarations. Failed rows leave
+placement unknown.
 
-The Host adapter should parse every bound ID and reject duplicate identities or
-more than 32 selected IDs before IO. Do not silently split a larger fleet into
-multiple Query calls, because that would defeat the shared deadline. An all-unbound
-fleet produces a local unbound view without calling Query and without claiming
-successful placement collection. A nonempty admitted selection calls
-`placement::collection::fetch` once, retaining the original typed report alongside
-Canic's slot mapping. Per-row failures remain unknown placement. Canic owns the
-text/JSON envelope and partial exit status; it must not parse `icq` text or add
-an unbounded subprocess bridge.
-
-The diagnostic must make no journal writes, load no signer, refresh no deployment
-approval and leave Store's operation-bound checks intact. Its fixture acceptance
-should cover local-network refusal, ambiguous selection, unbound slots, bad IDs,
-duplicate/over-limit bindings, partial collection and preservation of source
-evidence. Keep these with the Host adapter and CLI callers, not Query's wire tests.
-
-Query packages remain unpublished. The collection was delivered to GitHub before
-the authorized Canic adapter selected its immutable revision. No local path
-override is used. The placement adapter was included in Canic 0.210.0 by its
-owning release session; no crates.io publication was performed.
+The diagnostic reads configured bindings only. Canic retains responsibility for
+signers, journals, deployment approval and Store's operation-bound checks.
+[Canic placement adapter](https://github.com/dragginzgame/canic/blob/650c89827f2026890bd45fee92a7acae8ac81849/crates/canic-host/src/placements/mod.rs)
 
 ## Explicit two-subnet diagnostic
 
@@ -172,10 +153,7 @@ explicit IDs with per-canister outcomes and a shared 60-second deadline. Canic
 must still select bound mainnet identities; Query does not discover the fleet.
 Do not hide unbounded fanout inside a fleet refresh or use a universal query plugin.
 
-Platform's rewrite does not require a speculative bridge in Query. Keep the
-existing published reader boundary until the replacement's API and trust contract
-are available. The independent [settings report](subnet-settings.md) now uses the
-pinned Platform Protocol decoder. Default [comparison](subnet-compare.md) and
-[maintenance](subnet-maintenance.md) reads are unchanged. Query's opt-in settings
-comparison has its own 200-second budget and wrapper; this does not imply Canic
-has adopted it or alter the existing Canic diagnostic.
+Before adding registered settings to Canic's two-subnet diagnostic, confirm the
+caller needs those declarations and can accommodate the longer collection.
+Retain each settings outcome with its own record mutation version and observation
+time.

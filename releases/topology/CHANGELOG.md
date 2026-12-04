@@ -2,6 +2,18 @@
 
 Release group: `topology`. Package: `ic-query-topology` (formerly `ic-topology`).
 
+## [0.110.18]
+
+### 🔧 Tooling
+
+- Update the packaged development dependency to Toko Tooling 0.47.7 and select
+  Platform 0.35.3 in the workspace lockfile.
+
+### 📚 Documentation
+
+- Explain the shipped Canic fleet placement diagnostic, identify the active
+  settings decoder and point report readers to release-specific hosted checks.
+
 ## [0.110.17] - 2026-12-03
 
 ### 🔧 Tooling

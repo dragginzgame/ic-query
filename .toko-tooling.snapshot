@@ -1,9 +1,9 @@
 # Toko Tooling snapshot v1
-# version	0.47.5
+# version	0.47.7
 # layout	vendor
 format	1
 source	https://crates.io/crates/toko-tooling
-revision	87229a77e2ccb49159f3cfc5adbaa2c2a01ad8a6473a34608a863771e56490d4
+revision	7c5c3b933f0dfd2991fccb69e2b792f8b5327cc36043deab48564eba64d0b8fb
 # entrypoint	TOKO-TOOLING.md
 # entrypoint	LICENSE.md
 # entrypoint	CONTRIBUTING.md
@@ -24,7 +24,7 @@ revision	87229a77e2ccb49159f3cfc5adbaa2c2a01ad8a6473a34608a863771e56490d4
 # entrypoint	vendor/toko-tooling/scripts/ci/seal-validation-stage.pl
 # entrypoint	vendor/toko-tooling/scripts/dev/prepare-rust-toolchain.sh
 # entrypoint	vendor/toko-tooling/scripts/ci/SetupDiagnostics.pm
-file	10cb717025bb085be753cbb64a77cabaf30bc36e9f4bd0ff1164a481f9ade603	-	TOKO-TOOLING.md
+file	89d520a31971ba6023c181c04f271c45d7edc90cc31e27e446961e28d6f44800	-	TOKO-TOOLING.md
 file	63d84bafd72c8e09a4f63e53f3da8b90c59c240e95a7e6cf2804f65fa2fceab2	-	LICENSE.md
 file	0ae38d62c728fb06f1a2dd2325f99f2277bfdb0cd48ac6df49d4120c0bfe88bd	-	CONTRIBUTING.md
 file	296be34aa7f3dea1e376fc01b3a3ed022d0015c269e60251bc8698f78caea7c4	x	vendor/toko-tooling/scripts/ci/install-ci-tool.sh

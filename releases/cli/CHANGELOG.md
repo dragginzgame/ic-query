@@ -2,6 +2,18 @@
 
 Release group: `cli`. Package: `ic-query-cli` (binary `icq`).
 
+## [0.105.34]
+
+### 🔧 Tooling
+
+- Update the packaged development dependency to Toko Tooling 0.47.7 and select
+  Platform 0.35.3 in the workspace lockfile.
+
+### 📚 Documentation
+
+- Explain how to keep partial JSON when `icq` exits 1 and how to include
+  registered subnet settings in a comparison.
+
 ## [0.105.33] - 2026-12-03
 
 ### 🔧 Tooling

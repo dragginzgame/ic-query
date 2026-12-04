@@ -323,6 +323,11 @@ Partial coverage and different versions remain visible; no shared identity is a 
 and zero observed overlap is not proof of independent placement.
 Partial results exit 1, while complete observations exit 0 even when values differ.
 The command can take up to 160 asynchronous seconds plus bounded synchronous work.
+Add `--settings` to collect declared features and resource limits through two
+independent Registry reads. The asynchronous bound increases to 200 seconds.
+Each settings outcome retains its own mutation version and observation time.
+See the [settings comparison contract](../design/subnet-compare.md#optional-registered-settings).
+
 Lower state usage or canister count does not establish spare capacity, and this
 comparison does not establish whether a subnet merge is feasible. See the
 [comparison contract](../design/subnet-compare.md).
@@ -362,15 +367,20 @@ the values. A Registry query signature is distinct from consensus certification;
 a local observation timestamp is distinct from certified time. Separate reports
 do not acquire a shared version merely because they were requested close together.
 
-A failed single report exits unsuccessfully and emits no success JSON. The
-`subnet compare`, `subnet maintenance`, `subnet nodes`, `subnet distribution`, `cloud-engine prices` and
-`cloud-engine available` and `cloud-engine candidates` collections deliberately emit explicit
-partial JSON with exit 1 after initial admission succeeds; initial admission
-failure emits no report, except that `subnet compare` retains each independent
-component failure even when neither side succeeds. Treat failures as unavailable evidence, not zero usage, empty membership
-or downtime.
-The library preserves typed causes; membership also retains its first report
-when the second read fails. Query adds no persistent history or background retry.
+Capture stdout and the exit status separately. With `--json`, exit 1 can
+accompany a partial report or empty stdout. Consult the command's report contract
+for the distinction. For example:
+
+- [`canister placements`](../design/placement-collection.md) returns per-canister
+  outcomes even when every lookup fails. Initial admission failure emits no report.
+- [`subnet progress`](../design/subnet-progress.md#evidence-and-failures) retains
+  the first observation if the second fails. First-read failure emits no report.
+- [`subnet compare`](../design/subnet-compare.md) retains each component failure
+  even when neither side succeeds.
+
+Treat failed reads as unavailable evidence. The library preserves typed causes,
+and its membership error retains the first report when the second read fails.
+Query adds no persistent history or background retry.
 
 Before deciding whether to add cloud engines or consolidate workloads, combine
 these observations with application demand, resource limits, availability needs

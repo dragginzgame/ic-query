@@ -3,6 +3,13 @@
 Release group: `sns-migration`. Package: `ic-query-sns` (formerly `ic-sns-migration`).
 The delivery group and historical ledger path remain stable through this rename.
 
+## [0.105.18]
+
+### 🔧 Tooling
+
+- Update the packaged development dependency to Toko Tooling 0.47.7 and select
+  Platform 0.35.3 in the workspace lockfile.
+
 ## [0.105.17] - 2026-12-03
 
 ### 🔧 Tooling
