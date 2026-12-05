@@ -16,14 +16,14 @@ See the [umbrella migration notes](releases/query/CHANGELOG.md#01040---2026-11-1
 consumer-retirement obligations. Published legacy history remains in the
 [legacy repository](https://github.com/dragginzgame/ic-query-legacy).
 
-## CLI 0.105.35 — Unreleased
+## CLI 0.105.35 — 2026-12-05
 
 The packaged development dependency moves to Toko Tooling 0.48.3.
 See the [CLI ledger](releases/cli/CHANGELOG.md).
 
 ### ▶️ Try it
 
-After publication, with Cargo and network access:
+With Cargo and network access:
 
 ```bash
 cargo install ic-query-cli --version 0.105.35 --locked

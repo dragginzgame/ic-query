@@ -2,7 +2,7 @@
 
 Release group: `cli`. Package: `ic-query-cli` (binary `icq`).
 
-## [0.105.35] - Unreleased
+## [0.105.35] - 2026-12-05
 
 ### 🔧 Tooling
 
