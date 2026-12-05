@@ -22,8 +22,8 @@ installer refuses to replace an existing different hook installation.
 
 Preparation uses the network and may use the shared user tool store.
 `make install-host-tools` prepares the smaller host-tool set, including `cloc`,
-when only LOC reporting is needed. Existing global `toko-cloc` launchers select this checkout's reporter;
-without a launcher, use `bash vendor/toko-tooling/scripts/dev/toko-cloc -d 0`.
+when only LOC reporting is needed. Existing global `tcloc` launchers select this checkout's reporter;
+without a launcher, use `bash vendor/toko-tooling/scripts/dev/tcloc -d 0`.
 
 If preparation fails, start with [setup troubleshooting](#setup-failure-evidence).
 
@@ -111,7 +111,7 @@ icp --version
 
 ## Certificate-time supplier
 
-See the [registry supplier selection](supplier-provenance.md#registry-supplier-selection)
+See the [certificate-time supplier](supplier-provenance.md#certificate-time-supplier)
 for current dependency ownership and the certificate-time migration record.
 
 ## Tooling provenance

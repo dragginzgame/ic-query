@@ -4,6 +4,13 @@ Use the [release guide](releases.md) to deliver a release and the [setup guide](
 
 ## Latest release evidence
 
+Hosted CI passed for CLI 0.105.34 on 2026-12-04 at commit
+`c9cc7918818ec9e34150e5984800acaaa8ae6c88`. The scaffold job and both native
+jobs (Ubuntu 24.04 on x86-64 and macOS 15 on Apple Silicon) succeeded.
+[Hosted CI run for CLI 0.105.34](https://github.com/dragginzgame/ic-query/actions/runs/47324839501)
+
+### December 3 batch and archive verification
+
 Batch `batch-dhIk9qPt` published topology 0.110.17, SNS 0.105.17, umbrella
 0.104.17 and CLI 0.105.33 on 2026-12-03. The batch completed at
 `c14e46f80e03841d061ebface94c1528a0734ce5` in 626.2 seconds. Linux product

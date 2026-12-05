@@ -49,12 +49,12 @@ cargo add ic-query --features topology,sns
 Use `ic_query::topology` and `ic_query::sns`. The umbrella enables neither
 feature by default.
 
-Browse the [report index](docs/design/0.104-restart.md#report-index) for source,
+Browse the [report index](docs/design/reports.md#report-index) for source,
 coverage and interpretation contracts. Find runnable topology commands in the
 [topology usage guide](docs/usage/topology.md) and migration selectors in the
 [ICRC and SNS evidence contract](docs/design/migration-evidence.md#cli-and-compatibility).
 
-- [Architecture and open report decisions](docs/design/0.104-restart.md)
+- [Architecture and open report decisions](docs/design/reports.md)
 - [Canic integration boundary](docs/design/canic-consumption.md)
 - [Contributor setup and daily commands](docs/development/setup.md)
 - [Release groups and version history](CHANGELOG.md)

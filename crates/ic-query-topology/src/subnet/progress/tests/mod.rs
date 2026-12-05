@@ -143,7 +143,7 @@ async fn progress_cancellation_starts_no_later_work() {
 }
 
 #[test]
-fn local_supplier_accepts_agent_certificate_identity_and_rejects_wrong_authority() {
+fn verifier_borrows_platform_certificate_and_rejects_wrong_subnet_or_signature() {
     use ic_platform::certificate::{CertificateDecodeLimits, decode_certificate};
     let root = PreparedRootKey::from_der(include_bytes!("fixtures/root.der")).unwrap();
     for (bytes, time, subnet, root_binding) in [

@@ -1,12 +1,8 @@
 # Authenticated subnet state-time progress
 
-Status: implemented using published replacement Platform 0.34.7 under the
-[development supplier selection](../development/setup.md#certificate-time-supplier).
-The supplier capability is delivered in
-[Platform New #1 — Authenticated subnet certificate time](https://github.com/dragginzgame/ic-platform-new/issues/1).
-The hard cut removes legacy Platform and Agent from Query; the supplier's
-separate [Platform #4 — Agent advisory](https://github.com/dragginzgame/ic-platform/issues/4)
-still has obligations for other consumers.
+Platform authenticates the subnet state used by this report. The workspace
+lockfile records the selected supplier version.
+[Certificate-time supplier](../development/supplier-provenance.md#certificate-time-supplier) · [Workspace lockfile](../../Cargo.lock) · [Platform New #1 — Authenticated subnet certificate time](https://github.com/dragginzgame/ic-platform-new/issues/1)
 
 ## Decision and source
 

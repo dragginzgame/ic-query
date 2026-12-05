@@ -385,5 +385,5 @@ Query adds no persistent history or background retry.
 Before deciding whether to add cloud engines or consolidate workloads, combine
 these observations with application demand, resource limits, availability needs
 and placement constraints. Query neither selects the final topology nor performs
-the change. The [report contracts](../design/0.104-restart.md#report-guarantees)
+the change. The [report contracts](../design/reports.md#report-guarantees)
 define the evidence boundary for future additions.

@@ -43,8 +43,9 @@ ID to cross-check. An empty membership is preserved as empty record evidence,
 not converted into an assertion that the subnet is active or operational.
 
 Evidence includes endpoint, Registry identity/method/key, local completion time,
-record mutation version and raw mutation timestamp. Query-signature verification
-is true only after Agent success; result consensus certification remains false.
+record mutation version and raw mutation timestamp. Platform verifies the query signature before Query records
+`query_signature_verified = true`. The Registry result has
+`result_certified = false`.
 `membership_complete` means every membership entry in this returned record was
 retained, not proof of current subnet-list membership, node liveness or a global
 Registry snapshot. Other SubnetRecord fields are intentionally unreported.
@@ -59,26 +60,11 @@ preserve typed source errors without printing arbitrary source text.
 
 ## Published Platform integration
 
-Platform 0.33.2 supplies the decoder requested in
-[Platform #159](https://github.com/dragginzgame/ic-platform/issues/159).
-Its stable, non-yanked registry release was verified on 2026-11-14. The archive
-SHA-256 is `480c322b9dd62ca6f4f3e9ba80284c6a0d187d9659e3b118af936b814c497431`,
-with packaged source revision `f09a0395b60dd8c550c61b70236ecb1e5a934431`.
-Its protobuf module SHA-256 is
-`92ee23842b853d2a964c1c87cb20e85d90388175a29627ee20aec96c6a1f7c70`.
-It exposes a borrowed `SubnetRecord` and `decode_subnet_record` with the existing
-explicit limits. Unknown fields, proto3 defaults and signed discriminants remain
-owned by Platform. Query adds no external DTO mirror, direct Agent/Prost
-dependency or generic protobuf framework.
-
-Initial development used the explicitly authorized local fix at
-`661fdc434fe951e2a97fef3f05c44d6596e9b278`; the published decoder retains that
-module fingerprint. Registry Platform 0.33.2 and Types 0.20.3 initially replaced both
-sibling paths, and the temporary AGENTS exception is retired. No supplier source
-was changed by Query. The source transition preserves every other locked package
-selection. The subsequent [node integration](node-inventory.md#published-platform-integration)
-selects Platform 0.33.3 and its required Types 0.20.4, with unchanged Types source.
-The separately adopted Toko Tooling version remains 0.43.1.
+Platform supplies the native Registry read. Platform Protocol decodes the
+get-value envelope and its inline subnet record with explicit limits.
+The topology manifest selects the capabilities, and the workspace lockfile
+identifies the exact published packages used by this checkout.
+[Topology manifest](../../crates/ic-query-topology/Cargo.toml) · [Workspace lockfile](../../Cargo.lock)
 
 Query owns canonical-principal and duplicate admission, version-string bounds,
 evidence and report projection. Configuration and list reports share Registry
@@ -112,10 +98,9 @@ On 2026-11-14, the registry-selected Platform 0.33.2 / Types 0.20.3 graph passed
 32 topology tests, seven presentation tests and eleven CLI process tests on Linux.
 Strict Clippy and Rustdoc also passed for both affected packages. Cargo metadata
 confirmed one registry identity per supplier and no external path packages.
-The published decoder fingerprint matches the earlier local integration; no
-product source changes were needed for adoption. The drift review removed the
-temporary dependency paths, exception and stale setup claims, preserving report,
-transport and CLI ownership. This local evidence does not qualify the batch on macOS.
+The published decoder matched the fingerprint of the local integration on Linux.
+The original qualification records the archive checksum and source revision.
+[November 14 supplier record](https://github.com/dragginzgame/ic-query/blob/c9cc7918818ec9e34150e5984800acaaa8ae6c88/docs/design/subnet-configuration.md#published-platform-integration)
 
 The earlier 2026-11-14 live read against the local integration for
 `tdb26-jop6k-aogll-7ltgs-eruif-6kk7m-qpktf-gdiqx-mxtrf-vb5e6-eqe` through

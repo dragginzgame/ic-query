@@ -2,6 +2,17 @@
 
 Release group: `query`. Package: `ic-query`.
 
+## [0.104.19] - Unreleased
+
+### 🔧 Tooling
+
+- Update the packaged development dependency to Toko Tooling 0.48.3.
+
+### 📚 Documentation
+
+- Give report contracts a version-neutral index and describe the supported umbrella features in Rustdoc.
+  [Query #9 — Give the current report index and crate docs a version-neutral entry point](https://github.com/dragginzgame/ic-query/issues/9)
+
 ## [0.104.18] - 2026-12-04
 
 ### 🔧 Tooling

@@ -7,7 +7,7 @@ records the adopted payload; never hand-edit it or managed files under
 
 ## Task entrypoints
 
-Start with the affected contract in the [report index](docs/design/0.104-restart.md#report-index).
+Start with the affected contract in the [report index](docs/design/reports.md#report-index).
 For CLI usage, start with the [first session](README.md#your-first-session).
 The [changelog](CHANGELOG.md) records delivered changes.
 

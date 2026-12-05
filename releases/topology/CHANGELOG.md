@@ -2,6 +2,19 @@
 
 Release group: `topology`. Package: `ic-query-topology` (formerly `ic-topology`).
 
+## [0.110.19] - Unreleased
+
+### 🔧 Tooling
+
+- Update the packaged development dependency to Toko Tooling 0.48.3.
+
+### 📚 Documentation
+
+- Describe the shipped topology reports, identify the suppliers that verify Registry
+  queries and decode subnet records, and link to the source of certificate fixtures.
+- Separate current supplier selections and hosted release checks from historical
+  qualification results.
+
 ## [0.110.18] - 2026-12-04
 
 ### 🔧 Tooling
@@ -599,4 +612,4 @@ Delivered through `7695e00`; not published to crates.io.
   exclude NNS governance and Node Rewards. The first report is the selected
   canister placement lookup; full node/subnet inventory needs additional Platform DTOs.
 - Keep SNS migration independent and record consumer-retirement obligations in
-  the [restart design](../../docs/design/0.104-restart.md).
+  the [restart design at that revision](https://github.com/dragginzgame/ic-query/blob/c9cc7918818ec9e34150e5984800acaaa8ae6c88/docs/design/0.104-restart.md).

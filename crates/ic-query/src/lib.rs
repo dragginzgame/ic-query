@@ -4,9 +4,10 @@
 //! re-exports: report types, query policy and implementation belong to the
 //! specialist crates. This crate adds no transport, state or policy.
 //!
-//! Version 0.104 replaces the legacy 0.103 API. Old feature and module names
-//! are not aliases; consumers must migrate explicitly. Existing specialist
-//! report JSON is unchanged, but legacy retained data has no automatic migration.
+//! Enable `topology` for canister placement, subnet observations and comparisons,
+//! node registration and cloud-engine reports. Enable `sns` for balances on
+//! selected ICRC ledgers and neuron evidence from compatible SNS Governance
+//! canisters.
 
 /// IC infrastructure evidence for Canic decisions.
 ///
@@ -21,8 +22,7 @@ pub use ic_query_topology as topology;
 
 /// Selected ICRC balances and SNS neuron migration evidence.
 ///
-/// The name allows future SNS capabilities; the current scope remains bounded
-/// read-only migration evidence, including balances outside SNS deployments.
+/// Balance reports also support ICRC ledgers outside SNS deployments.
 ///
 /// ```
 /// fn same_type(report: ic_query::sns::balance::BalanceReport)

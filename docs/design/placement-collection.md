@@ -18,7 +18,7 @@ Reuse [single-canister placement](canister-placement.md): each call queries
 Registry `get_subnet_for_canister`, preserving its typed error or complete report,
 20-second deadline, verified query signature and bounded reply decoder. Reads are
 sequential, with one shared 60-second asynchronous deadline and at most 32 logical
-lookups. Agent verification work remains inside each leaf budget. No retry,
+lookups. Platform verifies each query signature within the leaf read deadline. No retry,
 background task, subnet fanout, discovery, persistence or new transport is added.
 Sequential reads keep request pressure bounded; a slow selection can exhaust the
 budget before every lookup starts. This is explicit partial coverage, not a promise

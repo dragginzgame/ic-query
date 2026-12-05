@@ -2,6 +2,12 @@
 
 Release group: `cli`. Package: `ic-query-cli` (binary `icq`).
 
+## [0.105.35] - Unreleased
+
+### 🔧 Tooling
+
+- Update the packaged development dependency to Toko Tooling 0.48.3.
+
 ## [0.105.34] - 2026-12-04
 
 ### 🔧 Tooling

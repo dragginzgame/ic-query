@@ -12,9 +12,25 @@ aggregate workspace release or root release ledger.
 | CLI | `ic-query-cli` (`icq`) | [CLI changelog and copyable command examples](releases/cli/CHANGELOG.md) |
 
 Group ownership is declared in [ci/cargo-release-groups.json](ci/cargo-release-groups.json).
-See the [restart design](docs/design/0.104-restart.md) for version continuity and
+See the [umbrella migration notes](releases/query/CHANGELOG.md#01040---2026-11-17) for version continuity and
 consumer-retirement obligations. Published legacy history remains in the
 [legacy repository](https://github.com/dragginzgame/ic-query-legacy).
+
+## CLI 0.105.35 — Unreleased
+
+The packaged development dependency moves to Toko Tooling 0.48.3.
+See the [CLI ledger](releases/cli/CHANGELOG.md).
+
+### ▶️ Try it
+
+After publication, with Cargo and network access:
+
+```bash
+cargo install ic-query-cli --version 0.105.35 --locked
+icq --version
+```
+
+Expect `icq 0.105.35`.
 
 ## CLI 0.105.34 — 2026-12-04
 
@@ -498,15 +514,6 @@ subnet/operator and separate engine-record/Registry-copy node lists. Successful
 omission means unknown or hidden, not confirmed nonexistence. No liveness or
 Registry-copy freshness is inferred. This batch adopts Platform 0.33.7 and Toko
 Tooling 0.44.1.
-
-The updated LOC reporter defaults to crate rows. These first two commands now
-produce the same report; the third expands modules:
-
-```bash
-toko-cloc
-toko-cloc -d 0
-toko-cloc -d 1
-```
 
 ## CLI 0.105.4 — GitHub delivery 2026-11-14
 

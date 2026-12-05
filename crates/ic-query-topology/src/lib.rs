@@ -27,12 +27,12 @@
 //! without selecting an effective tariff or deployment quote.
 //! [`cloud_engine::engine`] reads one selected engine's subnet/operator and
 //! separates engine-record node identities from embedded Registry-copy membership.
-//! Further topology, capability, resource, cost and change reports remain planned,
-//! including additional scoped uptime and registered resource-limit evidence. Native use requires
-//! a Tokio runtime with time and IO enabled.
 //!
-//! SNS migration and NNS governance are outside this package's scope. Canic owns
-//! planning and execution; this library will supply evidence and comparisons.
+//! Native reads require a Tokio runtime with time and IO enabled. Canic owns
+//! planning and execution. The [report index] lists the evidence each report
+//! supplies and the placement and maintenance decisions that remain open.
+//!
+//! [report index]: https://github.com/dragginzgame/ic-query/blob/main/docs/design/reports.md
 
 pub mod cloud_engine;
 mod mainnet;

@@ -30,7 +30,7 @@ help:
 	  'fetch-dependencies  Explicit locked Cargo cache preparation (network)' \
 	  'deps-list           List local workspace package versions' \
 	  'deps-update         Explicit Cargo dependency update (network)' \
-	  'toko-cloc -d 0      Run the installed LOC command in your shell' \
+	  'tcloc -d 0          Run the installed LOC command in your shell' \
 	  'doc-links-check     Check local documentation file links' \
 	  'toko-tooling-check  Admit Cargo pin, members, lockfile and snapshot' \
 	  'install-tools       Prepare shared host and Rust developer tools'

@@ -1,11 +1,9 @@
 # Registered subnet features and resource limits
 
-Status: implemented using published Platform Protocol 0.2.6,
-under the [registry supplier selection](../development/setup.md#certificate-time-supplier).
-The `registry-settings` decoder owns the wire
-projection; Platform 0.34.7 owns native transport and Protocol owns the Registry envelope.
-Original supplier request:
-[Platform #169 — Add bounded Registry subnet feature and resource-limit projection for Query](https://github.com/dragginzgame/ic-platform/issues/169).
+The settings report reads a Registry subnet record through Platform native reads.
+Platform Protocol decodes the Registry envelope and projects the registered
+feature and resource-limit fields. The workspace lockfile records the exact
+supplier versions. [Workspace lockfile](../../Cargo.lock) · [Platform #169 — Registry settings projection](https://github.com/dragginzgame/ic-platform/issues/169)
 
 ## Canic decision and source
 
@@ -19,7 +17,7 @@ the existing fixed endpoint, anonymous verified-query and get-value envelope pat
 Reviewed upstream IC revision `00e4d8e3ee6081c1862e6119d63cffa76bd4af3d`:
 [SubnetRecord schema](https://github.com/dfinity/ic/blob/00e4d8e3ee6081c1862e6119d63cffa76bd4af3d/rs/protobuf/def/registry/subnet/v1/subnet.proto)
 and [feature conversion](https://github.com/dfinity/ic/blob/00e4d8e3ee6081c1862e6119d63cffa76bd4af3d/rs/registry/subnet_features/src/lib.rs).
-The first slice selects only:
+The report selects the following fields.
 
 | Field path | Wire field number | Retained representation |
 | --- | --- | --- |
@@ -50,7 +48,7 @@ successful outbound requests. This report neither probes nor changes features.
 
 ## Supplier and report boundary
 
-Query uses `ic_platform_protocol::registry::decode_subnet_settings` for the
+Query uses `ic_platform_protocol::registry_settings::decode_subnet_settings` for the
 bounded settings projection. The separate configuration projection supplies
 membership, version, subnet type and halt flags. See the
 [supplier selection](../development/supplier-provenance.md#registry-supplier-selection)
